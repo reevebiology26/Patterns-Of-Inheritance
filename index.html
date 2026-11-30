@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR A-Level Biology: Patterns of Inheritance and Variation (Ch. 20)</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons CDN -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Fonts: Bitter, Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['Bitter', 'Georgia', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        mendel: {
+                            950: '#0b0e1f',
+                            900: '#141a38',
+                            800: '#1e2754',
+                            700: '#2b3875',
+                        },
+                        saffron: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                        },
+                        amethyst: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                        },
+                        vellum: {
+                            50: '#faf9f5',
+                            100: '#f3f1ea',
+                            200: '#e5e1d5',
+                            300: '#cfc9b8',
+                        },
+                        sage: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                        },
+                        crimson: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f3f1ea;
+            color: #141a38;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #e5e1d5; }
+        ::-webkit-scrollbar-thumb { background: #6d28d9; border-radius: 5px; }
+
+        /* Mendelian Pedigree Archive Splash Background */
+        .archive-bg {
+            background-color: #0b0e1f;
+            background-image:
+                radial-gradient(circle at 18% 22%, rgba(124, 58, 237, 0.30) 0%, transparent 46%),
+                radial-gradient(circle at 82% 78%, rgba(245, 158, 11, 0.24) 0%, transparent 48%),
+                linear-gradient(155deg, #141a38 0%, #0b0e1f 100%);
+        }
+
+        /* Theme Animations */
+        @keyframes alleleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.34; }
+            50% { transform: translateY(-20px) rotate(12deg); opacity: 0.72; }
+        }
+        @keyframes traitGlow {
+            0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 4px #8b5cf6); }
+            45% { transform: scale(1.38) translateY(-3px) rotate(-8deg); filter: drop-shadow(0 0 18px #fbbf24); }
+        }
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px) rotate(-3deg); }
+            50% { transform: translateX(5px) rotate(3deg); }
+            75% { transform: translateX(-4px) rotate(-2deg); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-allele-float { animation: alleleFloat 8.5s ease-in-out infinite; }
+        .animate-trait-glow { animation: traitGlow 0.55s ease-out; }
+        .animate-shake { animation: shakeError 0.4s ease-in-out; }
+        .animate-slide-in { animation: slideIn 0.3s ease-out forwards; }
+
+        /* Navigation Tabs */
+        .tab-btn { transition: all 0.2s ease; border-bottom: 4px solid transparent; }
+        .tab-btn.active {
+            border-bottom-color: #7c3aed;
+            color: #6d28d9;
+            background-color: #f5f3ff;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Tap-to-Place SVG Drop Zones */
+        .drop-zone {
+            transition: all 0.2s ease;
+            border: 2px dashed #7c3aed;
+            cursor: pointer;
+        }
+        .drop-zone:hover {
+            background-color: #ede9fe;
+            border-color: #5b21b6;
+            transform: scale(1.03);
+        }
+        .drop-zone.zone-locked {
+            border: 2px solid #b45309;
+            background-color: #92400e !important;
+            color: #ffffff !important;
+            cursor: default;
+            transform: none;
+        }
+        .tap-chip {
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+        .tap-chip.selected {
+            background-color: #7c3aed !important;
+            color: #ffffff !important;
+            border-color: #5b21b6 !important;
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+        }
+        .tap-chip.used {
+            opacity: 0.35;
+            pointer-events: none;
+            text-decoration: line-through;
+        }
+
+        /* Fallback Process Sorter Cards */
+        .sort-card {
+            transition: all 0.18s ease;
+            user-select: none;
+        }
+        .sort-card.selected-swap {
+            border-color: #7c3aed !important;
+            background-color: #f5f3ff !important;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
+        }
+        .sort-card.locked-correct {
+            border-color: #d97706 !important;
+            background-color: #fffbeb !important;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen overflow-hidden" id="main-body">
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" class="fixed inset-0 z-50 archive-bg flex flex-col items-center justify-center transition-opacity duration-700 p-4">
+        <!-- Ambient Genetics & Pedigree Icons -->
+        <div class="fixed inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute text-amethyst-400 text-5xl animate-allele-float" style="top:14%; left:11%; animation-delay: 0s;"><i class="ph-duotone ph-dna"></i></div>
+            <div class="absolute text-saffron-400 text-6xl animate-allele-float" style="top:18%; left:81%; animation-delay: 2s;"><i class="ph-duotone ph-git-fork"></i></div>
+            <div class="absolute text-amethyst-500 text-4xl animate-allele-float" style="top:75%; left:14%; animation-delay: 3.5s;"><i class="ph-duotone ph-grid-four"></i></div>
+            <div class="absolute text-saffron-200 text-5xl animate-allele-float" style="top:74%; left:82%; animation-delay: 1.5s;"><i class="ph-duotone ph-chart-bell-curve"></i></div>
+        </div>
+
+        <div class="relative z-10 text-center flex flex-col items-center max-w-3xl bg-mendel-900/90 p-8 sm:p-10 rounded-3xl border-2 border-amethyst-500/60 shadow-[0_0_55px_rgba(124,58,237,0.3)] backdrop-blur-md">
+            <div class="bg-amethyst-500/15 p-4 rounded-2xl border border-amethyst-400/40 mb-4">
+                <i class="ph-duotone ph-git-fork text-6xl text-amethyst-400"></i>
+            </div>
+            <h2 class="text-amethyst-200 font-bold tracking-widest uppercase text-xs sm:text-sm mb-2">OCR A A-Level Biology • Chapter 20 (Mod. 6.1.2)</h2>
+            <h1 class="font-display text-3xl sm:text-5xl font-black text-white mb-4 tracking-tight leading-tight">Patterns of Inheritance &amp; Variation</h1>
+            <p class="text-saffron-100 font-bold tracking-widest uppercase text-xs sm:text-sm mb-6 bg-saffron-800/80 px-5 py-1.5 rounded-full border border-saffron-400/40 shadow-inner">Created by Mr Reeve</p>
+            <p class="text-indigo-100/85 font-medium mb-8 text-base sm:text-lg max-w-xl leading-relaxed">
+                Master monohybrid &amp; dihybrid crosses, codominance, sex &amp; autosomal linkage, epistasis, chi-squared, Hardy-Weinberg, genetic drift, speciation, and artificial selection.
+            </p>
+
+            <button onclick="enterApp()" class="bg-gradient-to-r from-amethyst-600 to-saffron-600 hover:from-amethyst-700 hover:to-saffron-700 text-white font-bold text-lg sm:text-xl py-4 px-10 rounded-full shadow-[0_0_25px_rgba(124,58,237,0.45)] transition-all transform hover:scale-105 hover:-translate-y-0.5 flex items-center gap-3 border border-amethyst-400/50">
+                <i class="ph-bold ph-dna text-2xl"></i> Start Genetics Archive
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN STICKY HEADER -->
+    <header class="bg-white shadow-md z-40 sticky top-0 border-b border-vellum-200 hidden" id="app-header">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-mendel-900 p-2.5 rounded-xl text-amethyst-400 shadow-inner border border-mendel-700">
+                    <i class="ph-fill ph-git-fork text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-lg sm:text-xl text-mendel-900 leading-tight">Patterns of Inheritance &amp; Variation</h1>
+                    <p class="text-amethyst-700 text-xs font-bold uppercase tracking-wider">OCR A A-Level Biology • Ch. 20</p>
+                </div>
+            </div>
+
+            <!-- Gamified Allele Streak Counter -->
+            <div id="streak-container" class="bg-vellum-50 border border-vellum-200 px-4 py-1.5 rounded-full flex items-center gap-3 shadow-sm">
+                <span id="streak-icon" class="text-2xl text-amethyst-600 inline-flex items-center justify-center transition-transform duration-200">
+                    <i class="ph-fill ph-dna"></i>
+                </span>
+                <span class="text-xs sm:text-sm font-bold text-mendel-900 uppercase tracking-wide">
+                    Allele Streak: <span id="streak-counter" class="text-xl text-saffron-600 font-black ml-1 font-mono">0</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex overflow-x-auto bg-vellum-50 border-t border-vellum-200 shadow-inner">
+            <div class="max-w-7xl mx-auto w-full flex">
+                <button onclick="switchTab('match')" id="nav-match" class="tab-btn active flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-vellum-100">
+                    <i class="ph-bold ph-arrows-merge text-lg"></i> Mix &amp; Match
+                </button>
+                <button onclick="switchTab('quiz')" id="nav-quiz" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-vellum-100">
+                    <i class="ph-bold ph-list-checks text-lg"></i> Knowledge Quiz
+                </button>
+                <button onclick="switchTab('long')" id="nav-long" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-vellum-100">
+                    <i class="ph-bold ph-pen-nib text-lg"></i> 6-Mark Questions
+                </button>
+                <button onclick="switchTab('lab')" id="nav-lab" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-vellum-100">
+                    <i class="ph-bold ph-chart-bell-curve text-lg"></i> Genetics &amp; Selection Lab
+                </button>
+                <button onclick="switchTab('resources')" id="nav-resources" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-vellum-100">
+                    <i class="ph-bold ph-calculator text-lg"></i> Exam Prep &amp; Maths
+                </button>
+                <button onclick="switchTab('dash')" id="nav-dash" class="tab-btn flex items-center gap-2 px-5 py-3.5 font-bold text-sm whitespace-nowrap text-slate-700 hover:bg-vellum-100">
+                    <i class="ph-bold ph-chart-polar text-lg"></i> Dashboard
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-6xl mx-auto w-full p-4 sm:p-6 pb-24 hidden relative" id="main-content">
+
+        <!-- TAB 1: MIX & MATCH (18 Marks) -->
+        <div id="tab-match" class="tab-content active animate-slide-in">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-vellum-200">
+                <div class="mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b border-vellum-200 pb-4">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-mendel-900 flex items-center gap-2">
+                            <i class="ph-fill ph-arrows-merge text-amethyst-600"></i> Key Terminology
+                        </h2>
+                        <p class="text-slate-500 text-sm mt-1">Match the OCR A Chapter 20 terms to their exact definitions. (Round <span id="match-round" class="font-bold text-amethyst-700">1</span> of 3)</p>
+                    </div>
+                    <div class="font-bold text-mendel-900 bg-vellum-50 border border-vellum-200 px-4 py-2 rounded-xl self-start sm:self-auto">
+                        Score: <span id="match-score" class="text-amethyst-600 font-mono">0</span> / 18
+                    </div>
+                </div>
+
+                <div id="match-complete" class="hidden text-center py-12 bg-sage-50 border border-sage-500 rounded-2xl text-sage-800">
+                    <i class="ph-fill ph-check-circle text-6xl mb-3 text-sage-600"></i>
+                    <h3 class="font-display text-2xl font-bold">Terminology Mastered!</h3>
+                    <p class="text-sage-700 text-sm mt-1">All 18 Inheritance &amp; Variation specification definitions matched accurately.</p>
+                </div>
+
+                <div id="match-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-3" id="match-col-q"></div>
+                    <div class="space-y-3" id="match-col-a"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: KNOWLEDGE QUIZ (30 Marks) -->
+        <div id="tab-quiz" class="tab-content animate-slide-in">
+            <div class="max-w-3xl mx-auto bg-mendel-900 p-6 sm:p-8 rounded-2xl shadow-xl text-white border-2 border-amethyst-500/50">
+                <div class="mb-6 flex justify-between items-end border-b border-mendel-700 pb-4">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold flex items-center gap-2 text-amethyst-400">
+                            <i class="ph-fill ph-list-checks"></i> Knowledge Quiz
+                        </h2>
+                        <p class="text-indigo-100/80 text-sm mt-1">Mastery Loop: missed questions return at the end until you achieve 30/30.</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-saffron-400 font-bold uppercase tracking-wider">Mastered</div>
+                        <div class="text-3xl font-black text-white font-mono" id="quiz-progress">0 / 30</div>
+                    </div>
+                </div>
+
+                <div id="quiz-complete" class="hidden text-center py-10">
+                    <i class="ph-fill ph-seal-check text-7xl text-amethyst-400 mb-4 animate-bounce"></i>
+                    <h3 class="font-display text-3xl font-bold mb-2">100% Quiz Mastery!</h3>
+                    <p class="text-indigo-100/80">You conquered all 30 Chapter 20 Patterns of Inheritance questions.</p>
+                </div>
+
+                <div id="quiz-container">
+                    <div id="quiz-retry-badge" class="hidden inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-saffron-500/20 text-saffron-200 border border-saffron-400/40 px-3 py-1 rounded-full mb-4">
+                        <i class="ph-bold ph-arrows-clockwise"></i> Retry Queue Review
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-semibold mb-6 leading-relaxed" id="quiz-question">Loading...</h3>
+                    <div class="space-y-3" id="quiz-options"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: 6-MARK QUESTIONS (36 Marks) -->
+        <div id="tab-long" class="tab-content animate-slide-in">
+            <div class="mb-6 border-b border-vellum-200 pb-4 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-2">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-mendel-900 flex items-center gap-2">
+                        <i class="ph-fill ph-pen-nib text-amethyst-600"></i> 6-Mark Extended Response
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-1">Write your answer, reveal the leveled OCR A model answers, and self-assess (0–6 marks).</p>
+                </div>
+                <div class="font-bold text-mendel-900 bg-white border border-vellum-200 px-4 py-2 rounded-xl self-start sm:self-auto">
+                    Score: <span id="long-score-live" class="text-amethyst-600 font-mono">0</span> / 36
+                </div>
+            </div>
+            <div id="long-list" class="space-y-8"></div>
+        </div>
+
+        <!-- TAB 4: INTERACTIVE GENETICS & SELECTION LAB (10 Marks — Dual Mode) -->
+        <div id="tab-lab" class="tab-content animate-slide-in">
+            <div class="mb-5 border-b border-vellum-200 pb-4 flex flex-col md:flex-row md:justify-between md:items-end gap-3">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-mendel-900 flex items-center gap-2">
+                        <i class="ph-fill ph-chart-bell-curve text-amethyst-600"></i> Genetics Ratios &amp; Natural Selection Lab
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-1" id="lab-subtitle">Tap a label from the bank, then tap the matching drop zone on the diagram. (2 diagrams × 5 marks)</p>
+                </div>
+                <div class="flex items-center gap-3 flex-wrap">
+                    <button onclick="toggleLabMode()" id="lab-mode-toggle" class="bg-vellum-200 hover:bg-vellum-300 text-mendel-900 font-bold text-xs px-3.5 py-2.5 rounded-xl transition-colors flex items-center gap-1.5">
+                        <i class="ph-bold ph-swap"></i> Switch to Process Sorter
+                    </button>
+                    <div class="font-bold text-mendel-900 bg-white border border-vellum-200 px-4 py-2 rounded-xl">
+                        Score: <span id="lab-score" class="text-amethyst-600 font-mono">0</span> / 10
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODE A: TAP-TO-PLACE GENETICS & SELECTION DIAGRAMS (Default) -->
+            <div id="lab-mode-diagram">
+                <div class="flex gap-3 mb-5">
+                    <button onclick="showSvgSlide(0)" id="svg-tab-0" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-amethyst-600 bg-amethyst-600 text-white shadow-sm transition-all">
+                        Diagram 1: Classic Inheritance Ratios &amp; Pedigree Clues (5 Marks)
+                    </button>
+                    <button onclick="showSvgSlide(1)" id="svg-tab-1" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-vellum-200 bg-white text-slate-700 hover:border-amethyst-500 transition-all">
+                        Diagram 2: Stabilising, Directional &amp; Disruptive Selection (5 Marks)
+                    </button>
+                </div>
+
+                <!-- SVG Slide 1: Phenotypic Ratio Decoder & Pedigree Matrix -->
+                <div id="svg-slide-0" class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-vellum-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-bold text-lg text-mendel-900">Diagram 1: Decoding F₂ Heterozygous Cross Ratios</h3>
+                        <button onclick="showSvgSlide(1)" class="bg-amethyst-600 hover:bg-amethyst-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1">
+                            Next Diagram <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row gap-6">
+                        <div class="flex-1 bg-vellum-50 rounded-2xl border border-vellum-200 relative h-96 overflow-hidden">
+                            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 380" preserveAspectRatio="none">
+                                <!-- 5 Structured Genetic Ratio Cards arranged in a neat 2+3 grid -->
+                                <!-- Row 1 Left: 1 : 2 : 1 -->
+                                <rect x="20" y="20" width="268" height="156" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
+                                <text x="154" y="54" text-anchor="middle" font-size="24" font-weight="900" fill="#5b21b6" font-family="monospace">1 : 2 : 1</text>
+                                <text x="154" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">Single gene • Heterozygote × Heterozygote</text>
+
+                                <!-- Row 1 Right: 9 : 3 : 3 : 1 -->
+                                <rect x="312" y="20" width="268" height="156" rx="16" fill="#ffffff" stroke="#059669" stroke-width="2.5" />
+                                <text x="446" y="54" text-anchor="middle" font-size="24" font-weight="900" fill="#065f46" font-family="monospace">9 : 3 : 3 : 1</text>
+                                <text x="446" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">Two genes • AaBb × AaBb (separate loci)</text>
+
+                                <!-- Row 2 Left: 9 : 3 : 4 -->
+                                <rect x="16" y="198" width="180" height="164" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+                                <text x="106" y="232" text-anchor="middle" font-size="22" font-weight="900" fill="#92400e" font-family="monospace">9 : 3 : 4</text>
+                                <text x="106" y="252" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">AaBb × AaBb (e.g. coat colour)</text>
+
+                                <!-- Row 2 Middle: 12 : 3 : 1 -->
+                                <rect x="210" y="198" width="180" height="164" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5" />
+                                <text x="300" y="232" text-anchor="middle" font-size="22" font-weight="900" fill="#5b21b6" font-family="monospace">12 : 3 : 1</text>
+                                <text x="300" y="252" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4c1d95">AaBb × AaBb (e.g. squash)</text>
+
+                                <!-- Row 2 Right: 10 : 1 : 1 : 3 (Skewed) -->
+                                <rect x="404" y="198" width="180" height="164" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+                                <text x="494" y="230" text-anchor="middle" font-size="17" font-weight="900" fill="#065f46" font-family="monospace">Mostly Parental</text>
+                                <text x="494" y="250" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">+ Few Recombinants</text>
+                            </svg>
+
+                            <!-- 5 Clickable Drop Zones neatly seated inside each card -->
+                            <div class="drop-zone absolute top-[24%] left-[6%] w-[40%] bg-white/95 p-2 text-[10px] text-center font-bold text-amethyst-800 rounded-xl shadow" onclick="handleSvgZoneClick(1, this)">Zone 1 (1 : 2 : 1)</div>
+                            <div class="drop-zone absolute top-[24%] right-[6%] w-[40%] bg-white/95 p-2 text-[10px] text-center font-bold text-sage-800 rounded-xl shadow" onclick="handleSvgZoneClick(2, this)">Zone 2 (9 : 3 : 3 : 1)</div>
+                            <div class="drop-zone absolute bottom-[8%] left-[4%] w-[27%] bg-white/95 p-1.5 text-[10px] text-center font-bold text-saffron-800 rounded-xl shadow" onclick="handleSvgZoneClick(3, this)">Zone 3 (9 : 3 : 4)</div>
+                            <div class="drop-zone absolute bottom-[8%] left-[36.5%] w-[27%] bg-white/95 p-1.5 text-[10px] text-center font-bold text-amethyst-800 rounded-xl shadow" onclick="handleSvgZoneClick(4, this)">Zone 4 (12 : 3 : 1)</div>
+                            <div class="drop-zone absolute bottom-[8%] right-[4%] w-[27%] bg-white/95 p-1.5 text-[10px] text-center font-bold text-sage-800 rounded-xl shadow" onclick="handleSvgZoneClick(5, this)">Zone 5 (Skewed)</div>
+                        </div>
+
+                        <!-- Label Bank 1 -->
+                        <div class="w-full lg:w-1/3 flex flex-col gap-2.5" id="svg-bank-0">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Diagram 1 Label Bank:</p>
+                            <div class="tap-chip bg-mendel-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-mendel-700" data-id="3" onclick="handleSvgChipClick(3, this)">Recessive epistasis (homozygous recessive masks 2nd gene)</div>
+                            <div class="tap-chip bg-mendel-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-mendel-700" data-id="5" onclick="handleSvgChipClick(5, this)">Autosomal linkage (genes on same chromosome; rare crossing over)</div>
+                            <div class="tap-chip bg-mendel-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-mendel-700" data-id="1" onclick="handleSvgChipClick(1, this)">Codominance (both alleles expressed in heterozygote)</div>
+                            <div class="tap-chip bg-mendel-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-mendel-700" data-id="4" onclick="handleSvgChipClick(4, this)">Dominant epistasis (single dominant allele masks 2nd gene)</div>
+                            <div class="tap-chip bg-mendel-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-mendel-700" data-id="2" onclick="handleSvgChipClick(2, this)">Unlinked dihybrid cross (independent assortment)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SVG Slide 2: Three Modes of Natural Selection + Drift/Speciation -->
+                <div id="svg-slide-1" class="hidden bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-vellum-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-bold text-lg text-mendel-900">Diagram 2: Modes of Natural Selection &amp; Evolutionary Mechanisms</h3>
+                        <button onclick="showSvgSlide(0)" class="bg-vellum-200 hover:bg-vellum-300 text-mendel-900 px-4 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1">
+                            <i class="ph-bold ph-arrow-left"></i> Back
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row gap-6">
+                        <div class="flex-1 bg-vellum-50 rounded-2xl border border-vellum-200 relative h-96 overflow-hidden">
+                            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 380" preserveAspectRatio="none">
+                                <!-- Top Row: 3 Selection Bell Curves -->
+                                <!-- Panel 1: Stabilising -->
+                                <rect x="14" y="16" width="182" height="178" rx="14" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" />
+                                <!-- Original bell (dashed) -->
+                                <path d="M 28 135 Q 105 32 182 135" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3" />
+                                <!-- Narrower taller bell (solid) -->
+                                <path d="M 55 135 Q 105 -8 155 135" fill="none" stroke="#7c3aed" stroke-width="3.5" />
+                                <text x="105" y="152" text-anchor="middle" font-size="9.5" font-weight="800" fill="#5b21b6">MEAN UNCHANGED • SD ↓</text>
+
+                                <!-- Panel 2: Directional -->
+                                <rect x="209" y="16" width="182" height="178" rx="14" fill="#ffffff" stroke="#fde68a" stroke-width="2" />
+                                <!-- Original bell (dashed) -->
+                                <path d="M 220 135 Q 280 35 340 135" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3" />
+                                <!-- Shifted right bell (solid) -->
+                                <path d="M 262 135 Q 322 35 382 135" fill="none" stroke="#d97706" stroke-width="3.5" />
+                                <text x="300" y="152" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">MEAN SHIFTS TO ONE EXTREME →</text>
+
+                                <!-- Panel 3: Disruptive -->
+                                <rect x="404" y="16" width="182" height="178" rx="14" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" />
+                                <!-- Original bell (dashed) -->
+                                <path d="M 418 135 Q 495 35 572 135" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3" />
+                                <!-- Bimodal curve (solid) -->
+                                <path d="M 418 135 Q 455 30 495 112 Q 535 30 572 135" fill="none" stroke="#059669" stroke-width="3.5" />
+                                <text x="495" y="152" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">TWO EXTREME PEAKS (BIMODAL)</text>
+
+                                <!-- Bottom Row: Bottleneck vs Allopatric Barrier -->
+                                <rect x="14" y="208" width="276" height="156" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+                                <text x="152" y="232" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">SMALL POPULATION CHANCE EVENT</text>
+                                <circle cx="95" cy="264" r="10" fill="#7c3aed" />
+                                <circle cx="118" cy="264" r="10" fill="#d97706" />
+                                <circle cx="142" cy="264" r="10" fill="#059669" />
+                                <text x="172" y="268" font-size="14" font-weight="800" fill="#141a38">→</text>
+                                <circle cx="205" cy="264" r="10" fill="#7c3aed" />
+                                <circle cx="228" cy="264" r="10" fill="#7c3aed" />
+
+                                <rect x="310" y="208" width="276" height="156" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+                                <text x="448" y="232" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">MOUNTAIN / RIVER SPLITS HABITAT</text>
+                                <rect x="438" y="244" width="20" height="40" rx="4" fill="#64748b" />
+                                <text x="385" y="268" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">POP A</text>
+                                <text x="510" y="268" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">POP B</text>
+                            </svg>
+
+                            <!-- 5 Clickable Drop Zones -->
+                            <div class="drop-zone absolute top-[41%] left-[3%] w-[28%] bg-white/95 p-1.5 text-[10px] text-center font-bold text-amethyst-800 rounded-lg shadow" onclick="handleSvgZoneClick(6, this)">Zone 6 (Narrower)</div>
+                            <div class="drop-zone absolute top-[41%] left-[36%] w-[28%] bg-white/95 p-1.5 text-[10px] text-center font-bold text-saffron-800 rounded-lg shadow" onclick="handleSvgZoneClick(7, this)">Zone 7 (Shifted)</div>
+                            <div class="drop-zone absolute top-[41%] right-[3%] w-[28%] bg-white/95 p-1.5 text-[10px] text-center font-bold text-sage-800 rounded-lg shadow" onclick="handleSvgZoneClick(8, this)">Zone 8 (2 Peaks)</div>
+                            <div class="drop-zone absolute bottom-[7%] left-[4%] w-[42%] bg-white/95 p-1.5 text-[10px] text-center font-bold text-saffron-800 rounded-lg shadow" onclick="handleSvgZoneClick(9, this)">Zone 9 (Random loss)</div>
+                            <div class="drop-zone absolute bottom-[7%] right-[4%] w-[42%] bg-white/95 p-1.5 text-[10px] text-center font-bold text-amethyst-800 rounded-lg shadow" onclick="handleSvgZoneClick(10, this)">Zone 10 (Physical barrier)</div>
+                        </div>
+
+                        <!-- Label Bank 2 -->
+                        <div class="w-full lg:w-1/3 flex flex-col gap-2.5" id="svg-bank-1">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Diagram 2 Label Bank:</p>
+                            <div class="tap-chip bg-mendel-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-mendel-700" data-id="8" onclick="handleSvgChipClick(8, this)">Disruptive selection (favours both extremes; drives sympatric split)</div>
+                            <div class="tap-chip bg-mendel-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-mendel-700" data-id="6" onclick="handleSvgChipClick(6, this)">Stabilising selection (favours mean; e.g. human birth weight)</div>
+                            <div class="tap-chip bg-mendel-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-mendel-700" data-id="10" onclick="handleSvgChipClick(10, this)">Allopatric speciation (geographical isolation halts gene flow)</div>
+                            <div class="tap-chip bg-mendel-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-mendel-700" data-id="7" onclick="handleSvgChipClick(7, this)">Directional selection (favours one extreme; e.g. antibiotic resistance)</div>
+                            <div class="tap-chip bg-mendel-900 text-white p-3 rounded-xl shadow text-xs font-semibold border border-mendel-700" data-id="9" onclick="handleSvgChipClick(9, this)">Genetic drift / bottleneck (random allele frequency change)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODE B: FALLBACK PROCESS SORTER (10 Marks: 2 x 5 Steps) -->
+            <div id="lab-mode-sorter" class="hidden">
+                <div class="flex gap-3 mb-5">
+                    <button onclick="showSorterStage(0)" id="sort-tab-0" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-amethyst-600 bg-amethyst-600 text-white shadow-sm transition-all">
+                        Stage 1: Allopatric Speciation Mechanism (5 Marks)
+                    </button>
+                    <button onclick="showSorterStage(1)" id="sort-tab-1" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-vellum-200 bg-white text-slate-700 hover:border-amethyst-500 transition-all">
+                        Stage 2: Chi-Squared (χ²) Test Workflow (5 Marks)
+                    </button>
+                </div>
+
+                <div id="sorter-stage-0" class="bg-white p-6 rounded-2xl shadow-sm border border-vellum-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-bold text-lg text-mendel-900">Stage 1: How Geographical Isolation Leads to Allopatric Speciation</h3>
+                        <span id="sorter-badge-0" class="text-xs font-bold bg-vellum-100 text-slate-700 px-3 py-1 rounded-lg">0 / 5 Locked</span>
+                    </div>
+                    <div id="sorter-list-0" class="space-y-3 mb-5"></div>
+                    <div id="sorter-fb-0" class="hidden mb-4 p-3 rounded-xl text-sm font-semibold"></div>
+                    <div class="flex gap-3">
+                        <button onclick="checkSorterOrder(0)" id="sorter-check-0" class="bg-amethyst-600 hover:bg-amethyst-700 text-white font-bold py-3 px-6 rounded-xl shadow text-sm">Check Stage 1 Order</button>
+                        <button onclick="showSorterStage(1)" class="bg-vellum-100 hover:bg-vellum-200 text-mendel-900 font-bold py-3 px-5 rounded-xl text-sm ml-auto">Next Stage <i class="ph-bold ph-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div id="sorter-stage-1" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-vellum-200">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-display font-bold text-lg text-mendel-900">Stage 2: Evaluating a Genetic Cross Using the Chi-Squared (χ²) Test</h3>
+                        <span id="sorter-badge-1" class="text-xs font-bold bg-vellum-100 text-slate-700 px-3 py-1 rounded-lg">0 / 5 Locked</span>
+                    </div>
+                    <div id="sorter-list-1" class="space-y-3 mb-5"></div>
+                    <div id="sorter-fb-1" class="hidden mb-4 p-3 rounded-xl text-sm font-semibold"></div>
+                    <div class="flex gap-3">
+                        <button onclick="checkSorterOrder(1)" id="sorter-check-1" class="bg-saffron-600 hover:bg-saffron-700 text-white font-bold py-3 px-6 rounded-xl shadow text-sm">Check Stage 2 Order</button>
+                        <button onclick="showSorterStage(0)" class="bg-vellum-100 hover:bg-vellum-200 text-mendel-900 font-bold py-3 px-5 rounded-xl text-sm ml-auto"><i class="ph-bold ph-arrow-left"></i> Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: EXAM PREP & GENETICS MATHS -->
+        <div id="tab-resources" class="tab-content animate-slide-in">
+            <div class="mb-6 border-b border-vellum-200 pb-4">
+                <h2 class="font-display text-2xl font-bold text-mendel-900 flex items-center gap-2">
+                    <i class="ph-fill ph-calculator text-amethyst-600"></i> Exam Prep, Chi-Squared &amp; Hardy-Weinberg
+                </h2>
+                <p id="resources-intro" class="text-slate-500 text-sm mt-1">Complete your reflection action plan to unlock external revision links, genetic cross cheat sheets, and statistical maths guides (up to +6 bonus marks).</p>
+            </div>
+
+            <!-- Action Plan Gate -->
+            <div id="action-plan-section" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-vellum-200 mb-6">
+                <h3 class="font-display text-xl font-bold text-mendel-900 mb-2">Identify how you will improve your score:</h3>
+                <p class="text-sm text-slate-500 mb-6">Select at least two meaningful next steps (+3 bonus marks per valid action, capped at +6 marks so your total is out of 100).</p>
+
+                <div class="space-y-4 mb-6">
+                    <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-vellum-50">
+                        <input type="checkbox" id="chk-pastPapers" onchange="toggleAction('pastPapers')" class="w-5 h-5 accent-amethyst-600 rounded">
+                        <span class="font-medium text-slate-800">Complete OCR A Module 6.1.2 Patterns of Inheritance past paper questions</span>
+                    </label>
+
+                    <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-vellum-50">
+                        <input type="checkbox" id="chk-rewatchPAGs" onchange="toggleAction('rewatchPAGs')" class="w-5 h-5 accent-amethyst-600 rounded">
+                        <span class="font-medium text-slate-800">Practice worked Hardy-Weinberg, Chi-squared (χ²), and sex-linked/epistasis crosses</span>
+                    </label>
+
+                    <div class="p-2 rounded-lg hover:bg-vellum-50">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-flashcards" onchange="toggleAction('flashcards')" class="w-5 h-5 accent-amethyst-600 rounded">
+                            <span class="font-medium text-slate-800">Create flashcards based on a weak 6-mark question</span>
+                        </label>
+                        <div id="input-flashcards" class="hidden ml-8 mt-2">
+                            <input type="text" id="val-flashcards" placeholder="Which 6-mark topic was weakest?" class="w-full sm:w-2/3 p-2.5 border border-vellum-300 rounded-lg outline-none focus:border-amethyst-600 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="p-2 rounded-lg hover:bg-vellum-50">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-glossary" onchange="toggleAction('glossary')" class="w-5 h-5 accent-amethyst-600 rounded">
+                            <span class="font-medium text-slate-800">Write a glossary of key genetics &amp; speciation terms</span>
+                        </label>
+                        <div id="input-glossary" class="hidden ml-8 mt-2">
+                            <input type="text" id="val-glossary" placeholder="Name 3 words you struggled with (e.g., epistasis, sympatric, locus)..." class="w-full sm:w-2/3 p-2.5 border border-vellum-300 rounded-lg outline-none focus:border-amethyst-600 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="p-2 rounded-lg hover:bg-vellum-50">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-copyWork" onchange="toggleAction('copyWork')" class="w-5 h-5 accent-amethyst-600 rounded">
+                            <span class="font-medium text-slate-800">Copy up missed class notes</span>
+                        </label>
+                        <div id="input-copyWork" class="hidden ml-8 mt-2 flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="val-copyWho" placeholder="Who will you copy from?" class="w-full sm:w-1/3 p-2.5 border border-vellum-300 rounded-lg outline-none focus:border-amethyst-600 text-sm">
+                            <input type="date" id="val-copyDate" class="w-full sm:w-1/3 p-2.5 border border-vellum-300 rounded-lg outline-none focus:border-amethyst-600 text-sm text-slate-600">
+                        </div>
+                    </div>
+
+                    <div class="p-2 rounded-lg hover:bg-vellum-50">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-seeTeacher" onchange="toggleAction('seeTeacher')" class="w-5 h-5 accent-amethyst-600 rounded">
+                            <span class="font-medium text-slate-800">Approach my teacher independently for help</span>
+                        </label>
+                        <div id="input-seeTeacher" class="hidden ml-8 mt-2">
+                            <input type="date" id="val-seeTeacher" class="w-full sm:w-1/3 p-2.5 border border-vellum-300 rounded-lg outline-none focus:border-amethyst-600 text-sm text-slate-600">
+                        </div>
+                    </div>
+
+                    <label class="flex items-center gap-3 cursor-pointer mt-4 pt-4 border-t border-vellum-200 p-2">
+                        <input type="checkbox" id="chk-none" onchange="toggleAction('none')" class="w-5 h-5 accent-crimson-600 rounded">
+                        <span class="font-bold text-slate-500">None of the above</span>
+                    </label>
+                </div>
+
+                <button onclick="submitActionPlan()" class="bg-amethyst-600 hover:bg-amethyst-700 text-white font-bold py-3.5 px-7 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 w-full sm:w-auto">
+                    Submit Action Plan &amp; Unlock Resources <i class="ph-bold ph-lock-open"></i>
+                </button>
+            </div>
+
+            <!-- Unlocked Resource Grid -->
+            <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+                <!-- PMT Module 6 -->
+                <a href="https://www.physicsandmathstutor.com/biology-revision/a-level-ocr-a/module-6/" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-2xl border-2 border-vellum-200 hover:border-amethyst-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-amethyst-50 p-4 rounded-full mb-4 text-amethyst-600 group-hover:scale-110 transition-transform"><i class="ph-fill ph-exam text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-mendel-900">Physics &amp; Maths Tutor</h3>
+                    <p class="text-sm text-slate-500 mb-4">Official OCR A Module 6.1.2 Patterns of Inheritance past papers and mark schemes.</p>
+                    <span class="text-amethyst-700 font-bold text-sm uppercase tracking-wider flex items-center gap-1 mt-auto">Open Resource <i class="ph-bold ph-arrow-up-right"></i></span>
+                </a>
+
+                <!-- Bozeman Science: Chi-Squared & Hardy-Weinberg -->
+                <a href="https://www.youtube.com/watch?v=xPkOAnV20kw" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-2xl border-2 border-vellum-200 hover:border-crimson-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-red-50 p-4 rounded-full mb-4 text-crimson-600 group-hover:scale-110 transition-transform"><i class="ph-fill ph-youtube-logo text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-mendel-900">Bozeman Science</h3>
+                    <p class="text-sm text-slate-500 mb-4">Step-by-step video guide to Hardy-Weinberg equilibrium and Chi-squared genetics problems.</p>
+                    <span class="text-crimson-600 font-bold text-sm uppercase tracking-wider flex items-center gap-1 mt-auto">Watch Video <i class="ph-bold ph-arrow-up-right"></i></span>
+                </a>
+
+                <!-- Freesciencelessons -->
+                <a href="https://www.youtube.com/results?search_query=freesciencelessons+a+level+biology+inheritance+epistasis+linkage+hardy+weinberg+speciation" target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-2xl border-2 border-vellum-200 hover:border-saffron-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-saffron-50 p-4 rounded-full mb-4 text-saffron-600 group-hover:scale-110 transition-transform"><i class="ph-fill ph-video text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-mendel-900">FSL: Inheritance &amp; Evolution</h3>
+                    <p class="text-sm text-slate-500 mb-4">Concise A-Level revision videos on dihybrid crosses, epistasis, linkage, and speciation.</p>
+                    <span class="text-saffron-700 font-bold text-sm uppercase tracking-wider flex items-center gap-1 mt-auto">Watch Videos <i class="ph-bold ph-arrow-up-right"></i></span>
+                </a>
+
+                <!-- Genetic Crosses & Epistasis Cheat Sheet Modal Trigger -->
+                <div class="bg-white p-6 rounded-2xl border-2 border-vellum-200 hover:border-amethyst-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-amethyst-50 p-4 rounded-full mb-4 text-amethyst-700 group-hover:scale-110 transition-transform"><i class="ph-fill ph-grid-four text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-mendel-900">Cross Cheat Sheet:<br>Linkage &amp; Epistasis</h3>
+                    <p class="text-sm text-slate-500 mb-4">Every OCR A ratio (3:1, 1:2:1, 9:3:3:1, 9:3:4, 12:3:1, 9:7), sex linkage, and linkage.</p>
+                    <button onclick="openModal('modal-crosses')" class="mt-auto text-white bg-amethyst-600 hover:bg-amethyst-700 py-2.5 rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 w-full transition-colors">
+                        <i class="ph-bold ph-book-open"></i> Read Ratio Sheet
+                    </button>
+                </div>
+
+                <!-- Chi-Squared & Hardy-Weinberg Maths Modal Trigger -->
+                <div class="bg-white p-6 rounded-2xl border-2 border-vellum-200 hover:border-saffron-600 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-saffron-50 p-4 rounded-full mb-4 text-saffron-600 group-hover:scale-110 transition-transform"><i class="ph-fill ph-calculator text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-mendel-900">Maths Guide:<br>χ² &amp; Hardy-Weinberg</h3>
+                    <p class="text-sm text-slate-500 mb-4">Worked Hardy-Weinberg carrier maths, 5 assumptions, and χ² degrees of freedom.</p>
+                    <button onclick="openModal('modal-maths')" class="mt-auto text-white bg-saffron-600 hover:bg-saffron-700 py-2.5 rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 w-full transition-colors">
+                        <i class="ph-bold ph-book-open"></i> Read Maths Guide
+                    </button>
+                </div>
+
+                <!-- Evolution, Speciation & Artificial Selection Modal Trigger -->
+                <div class="bg-white p-6 rounded-2xl border-2 border-vellum-200 hover:border-mendel-900 transition-colors group shadow-sm flex flex-col items-center text-center">
+                    <div class="bg-vellum-100 p-4 rounded-full mb-4 text-mendel-900 group-hover:scale-110 transition-transform"><i class="ph-fill ph-git-fork text-4xl"></i></div>
+                    <h3 class="font-display font-bold text-xl mb-2 text-mendel-900">Quick Reference:<br>Speciation &amp; Breeding</h3>
+                    <p class="text-sm text-slate-500 mb-4">Allopatric vs sympatric isolation, genetic drift vs bottleneck, and selective breeding.</p>
+                    <button onclick="openModal('modal-speciation')" class="mt-auto text-white bg-mendel-900 hover:bg-mendel-800 py-2.5 rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 w-full transition-colors">
+                        <i class="ph-bold ph-book-open"></i> Read Evolution Guide
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 6: DASHBOARD & REPORT GENERATOR -->
+        <div id="tab-dash" class="tab-content animate-slide-in">
+            <div class="max-w-3xl mx-auto bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-vellum-200 relative overflow-hidden">
+                <i class="ph-duotone ph-git-fork text-[15rem] absolute -top-10 -right-10 text-vellum-100 pointer-events-none"></i>
+
+                <h2 class="font-display text-3xl font-bold text-mendel-900 mb-2 relative z-10">Revision Dashboard</h2>
+                <p class="text-sm text-slate-500 mb-8 border-b border-vellum-200 pb-4 relative z-10">Core sections total 94 marks. Completing 2 reflection actions in Exam Prep adds +6 bonus marks for a total out of 100.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 relative z-10">
+                    <div class="bg-vellum-50 p-5 rounded-2xl border border-vellum-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-2">
+                            <i class="ph-fill ph-arrows-merge text-amethyst-600 text-lg"></i> Mix &amp; Match
+                        </div>
+                        <div class="text-3xl font-black text-mendel-900 font-mono"><span id="dash-match">0</span> <span class="text-lg text-slate-400 font-medium">/ 18</span></div>
+                    </div>
+                    <div class="bg-vellum-50 p-5 rounded-2xl border border-vellum-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-2">
+                            <i class="ph-fill ph-list-checks text-saffron-600 text-lg"></i> Knowledge Quiz
+                        </div>
+                        <div class="text-3xl font-black text-mendel-900 font-mono"><span id="dash-quiz">0</span> <span class="text-lg text-slate-400 font-medium">/ 30</span></div>
+                    </div>
+                    <div class="bg-vellum-50 p-5 rounded-2xl border border-vellum-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-2">
+                            <i class="ph-fill ph-pen-nib text-amethyst-700 text-lg"></i> 6-Mark Questions
+                        </div>
+                        <div class="text-3xl font-black text-mendel-900 font-mono"><span id="dash-long">0</span> <span class="text-lg text-slate-400 font-medium">/ 36</span></div>
+                    </div>
+                    <div class="bg-vellum-50 p-5 rounded-2xl border border-vellum-200">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-2 mb-2">
+                            <i class="ph-fill ph-chart-bell-curve text-saffron-700 text-lg"></i> Genetics &amp; Selection Lab
+                        </div>
+                        <div class="text-3xl font-black text-mendel-900 font-mono"><span id="dash-lab">0</span> <span class="text-lg text-slate-400 font-medium">/ 10</span></div>
+                    </div>
+                </div>
+
+                <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4 mb-8 flex items-center justify-between relative z-10">
+                    <div class="flex items-center gap-2 text-sm font-bold text-sage-800">
+                        <i class="ph-fill ph-sparkle text-amethyst-600 text-xl"></i> Reflection Action Plan Bonus
+                    </div>
+                    <div class="text-xl font-black text-sage-700 font-mono">+<span id="dash-bonus">0</span> <span class="text-sm font-semibold text-sage-600">/ 6</span></div>
+                </div>
+
+                <button onclick="openModal('name-modal')" class="w-full bg-gradient-to-r from-amethyst-600 to-saffron-600 hover:from-amethyst-700 hover:to-saffron-700 text-white font-bold uppercase tracking-widest py-4 rounded-xl shadow-lg transition-transform transform hover:-translate-y-0.5 text-base sm:text-lg flex justify-center items-center gap-3 relative z-10">
+                    <i class="ph-bold ph-printer text-2xl"></i> Generate Mark Report
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- NAME VERIFICATION MODAL -->
+    <div id="name-modal" class="fixed inset-0 bg-mendel-950/80 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-8 rounded-2xl max-w-sm w-full shadow-2xl relative border-t-8 border-amethyst-600 animate-slide-in text-center">
+            <i class="ph-fill ph-student text-5xl text-mendel-900 mb-2"></i>
+            <h2 class="font-display text-2xl font-bold text-mendel-900 mb-2">Student Verification</h2>
+            <p class="text-slate-500 font-medium mb-5 text-sm">Enter your full name for the official screenshot report.</p>
+            <input type="text" id="student-name-input" class="w-full p-3 border-2 rounded-xl outline-none transition-colors border-vellum-200 focus:border-amethyst-600 mb-2 bg-vellum-50 text-center font-bold text-lg text-mendel-900" placeholder="Your Name">
+            <p id="name-error" class="text-xs font-bold text-crimson-600 mb-4 hidden">Please enter your name before generating the report.</p>
+            <button onclick="generateScorecard()" class="w-full py-3 bg-amethyst-600 hover:bg-amethyst-700 text-white rounded-xl transition-colors font-bold shadow-md mt-2">Generate Report</button>
+            <button onclick="closeModals()" class="mt-3 text-sm text-slate-400 hover:text-slate-600 font-medium">Cancel</button>
+        </div>
+    </div>
+
+    <!-- SCORECARD REPORT MODAL -->
+    <div id="scorecard-modal" class="fixed inset-0 bg-mendel-950/90 z-[60] hidden items-center justify-center p-4 backdrop-blur-md">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl max-w-md w-full shadow-[0_0_50px_rgba(124,58,237,0.3)] relative border-4 border-amethyst-500 max-h-[95vh] overflow-y-auto animate-slide-in">
+            <button onclick="closeModals()" class="absolute top-4 right-4 text-slate-400 hover:text-crimson-600 transition-colors">
+                <i class="ph-fill ph-x-circle text-3xl"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="animate-trait-glow inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amethyst-50 text-amethyst-600 mb-2 border border-amethyst-200">
+                    <i class="ph-fill ph-git-fork text-4xl"></i>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-mendel-900 leading-tight">Patterns of Inheritance<br>&amp; Variation</h2>
+                <p class="text-amethyst-700 font-bold mt-1 uppercase tracking-widest text-xs">OCR A A-Level Biology • Ch. 20 Mark Report</p>
+            </div>
+
+            <div class="bg-vellum-50 p-5 rounded-2xl border border-vellum-200 mb-5">
+                <div class="flex justify-between items-center border-b border-vellum-200 pb-3 mb-3">
+                    <span class="text-slate-500 font-bold uppercase tracking-wider text-xs">Student</span>
+                    <span class="font-bold text-mendel-900 text-base" id="sc-name"></span>
+                </div>
+
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-slate-600 font-medium">Mix &amp; Match</span>
+                        <span class="font-bold text-mendel-900 font-mono"><span id="sc-match">0</span> <span class="text-slate-400">/ 18</span></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-600 font-medium">Knowledge Quiz</span>
+                        <span class="font-bold text-mendel-900 font-mono"><span id="sc-quiz">0</span> <span class="text-slate-400">/ 30</span></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-600 font-medium">Genetics &amp; Selection Lab</span>
+                        <span class="font-bold text-mendel-900 font-mono"><span id="sc-lab">0</span> <span class="text-slate-400">/ 10</span></span>
+                    </div>
+                    <div class="flex justify-between border-b border-vellum-200 pb-3">
+                        <span class="text-slate-600 font-medium">6-Mark Questions</span>
+                        <span class="font-bold text-mendel-900 font-mono"><span id="sc-long">0</span> <span class="text-slate-400">/ 36</span></span>
+                    </div>
+                </div>
+
+                <!-- Action Plan Breakdown -->
+                <div class="pt-3 border-b border-vellum-200 pb-3">
+                    <div class="flex justify-between items-center text-sm mb-2">
+                        <span class="text-sage-800 font-bold">What to Do Next:</span>
+                        <span class="font-bold text-sage-700 bg-sage-50 px-2.5 py-0.5 rounded-md text-xs border border-sage-200">+<span id="sc-bonus">0</span> / 6 Bonus</span>
+                    </div>
+                    <div id="sc-action-list" class="text-xs text-slate-600 space-y-1 bg-white p-2.5 rounded-xl border border-vellum-200 max-h-28 overflow-y-auto"></div>
+                </div>
+
+                <div class="flex justify-between pt-4 items-center">
+                    <span class="font-display font-bold text-mendel-900 uppercase text-base">Total Score:</span>
+                    <div class="text-right">
+                        <div class="font-black text-amethyst-600 text-3xl leading-none font-mono"><span id="sc-total">0</span> <span class="text-lg text-slate-400">/ 100</span></div>
+                        <div class="text-xs font-bold text-saffron-700 uppercase tracking-wider mt-1"><span id="sc-percent">0</span>% Mastery</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center text-xs text-slate-500 font-medium">
+                <p class="font-bold text-mendel-900 mb-1">Screenshot this report for Mr Reeve.</p>
+                <p id="sc-timestamp"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 1: GENETIC CROSSES, LINKAGE & EPISTASIS CHEAT SHEET -->
+    <div id="modal-crosses" class="fixed inset-0 bg-mendel-950/80 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-6 rounded-2xl max-w-2xl w-full shadow-2xl relative border-t-8 border-amethyst-600 max-h-[90vh] overflow-y-auto animate-slide-in">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="font-display text-2xl font-bold text-mendel-900 flex items-center gap-2"><i class="ph-fill ph-grid-four text-amethyst-600"></i> Genetic Crosses, Linkage &amp; Epistasis Ratios</h2>
+                <button onclick="closeModals()" class="text-slate-400 hover:text-crimson-600"><i class="ph-bold ph-x text-2xl"></i></button>
+            </div>
+            <div class="text-sm text-slate-800 bg-vellum-50 p-5 rounded-xl border border-vellum-200 space-y-3">
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Monohybrid (Aa × Aa):</strong> 3 : 1 phenotypic ratio (test cross Aa × aa gives 1 : 1).</li>
+                    <li><strong>Codominance (CᴿCᵂ × CᴿCᵂ):</strong> 1 : 2 : 1 ratio — both alleles expressed equally in heterozygotes (e.g., roan cattle, sickle-cell trait, ABO blood groups IᴬIᴮ).</li>
+                    <li><strong>Sex Linkage (X-linked recessive, e.g. Haemophilia Xᴴ/Xʰ):</strong> Located on the non-homologous region of the X chromosome. Males (XY) are hemizygous and express a recessive allele from a single copy (always inherited from their mother, never their father). Females need two copies (XʰXʰ) or are unaffected carriers (XᴴXʰ).</li>
+                    <li><strong>Unlinked Dihybrid (AaBb × AaBb):</strong> 9 : 3 : 3 : 1 ratio (test cross AaBb × aabb gives 1 : 1 : 1 : 1).</li>
+                    <li><strong>Autosomal Linkage:</strong> Two gene loci on the <em>same</em> non-sex chromosome are inherited together (yielding 3 : 1 or mostly parental phenotypes), EXCEPT when rare <strong>crossing over</strong> at chiasmata in prophase I creates small numbers of <strong>recombinant</strong> offspring.</li>
+                    <li><strong>Epistasis (Gene Interaction):</strong> Recessive epistasis (aa masks B/b) = <strong>9 : 3 : 4</strong>; Dominant epistasis (A_ masks B/b) = <strong>12 : 3 : 1</strong> (or 13 : 3); Complementary epistasis (needs at least one A and one B) = <strong>9 : 7</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CHI-SQUARED & HARDY-WEINBERG MATHS -->
+    <div id="modal-maths" class="fixed inset-0 bg-mendel-950/80 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-6 rounded-2xl max-w-2xl w-full shadow-2xl relative border-t-8 border-saffron-600 max-h-[90vh] overflow-y-auto animate-slide-in">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="font-display text-2xl font-bold text-mendel-900 flex items-center gap-2"><i class="ph-fill ph-calculator text-saffron-600"></i> Chi-Squared (χ²) &amp; Hardy-Weinberg Maths</h2>
+                <button onclick="closeModals()" class="text-slate-400 hover:text-crimson-600"><i class="ph-bold ph-x text-2xl"></i></button>
+            </div>
+            <div class="text-sm text-slate-800 bg-vellum-50 p-5 rounded-xl border border-vellum-200 space-y-3">
+                <div class="bg-white p-3 rounded-xl border border-saffron-200 font-mono text-center text-xs sm:text-sm font-bold text-mendel-900">
+                    p + q = 1 &nbsp;|&nbsp; p² + 2pq + q² = 1 &nbsp;|&nbsp; χ² = &Sigma; [ (O − E)² &divide; E ]
+                </div>
+                <p><strong class="text-saffron-800">Hardy-Weinberg Worked Example:</strong> 1 in 2,500 people has an autosomal recessive disorder (q² = 1/2500 = 0.0004). Take square root: <strong>q = 0.02</strong>. Then <strong>p = 1 − 0.02 = 0.98</strong>. Heterozygote carrier frequency = <strong>2pq = 2 × 0.98 × 0.02 = 0.0392 (3.92%)</strong>.</p>
+                <p><strong class="text-saffron-800">5 Hardy-Weinberg Assumptions:</strong> (1) Large population (no genetic drift), (2) Random mating, (3) No mutations, (4) No migration/gene flow (isolated), (5) No natural selection (equal survival/fertility).</p>
+                <p><strong class="text-saffron-800">Chi-Squared (χ²) Interpretation:</strong> Degrees of freedom <strong>df = n − 1</strong> (number of phenotypic categories minus 1). Compare calculated χ² against the critical value at <strong>p = 0.05</strong>: if <strong>χ² &lt; critical value</strong>, accept H₀ (any difference between O and E is due to chance alone); if <strong>χ² &ge; critical value</strong>, reject H₀ (significant difference — e.g., autosomal linkage, epistasis, or lethal allele is acting).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: SPECIATION, DRIFT & ARTIFICIAL SELECTION -->
+    <div id="modal-speciation" class="fixed inset-0 bg-mendel-950/80 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-6 rounded-2xl max-w-2xl w-full shadow-2xl relative border-t-8 border-mendel-900 max-h-[90vh] overflow-y-auto animate-slide-in">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="font-display text-2xl font-bold text-mendel-900 flex items-center gap-2"><i class="ph-fill ph-git-fork text-mendel-900"></i> Speciation, Genetic Drift &amp; Artificial Selection</h2>
+                <button onclick="closeModals()" class="text-slate-400 hover:text-crimson-600"><i class="ph-bold ph-x text-2xl"></i></button>
+            </div>
+            <div class="text-sm text-slate-800 bg-vellum-50 p-5 rounded-xl border border-vellum-200 space-y-3">
+                <p><strong class="text-mendel-900">Genetic Drift, Bottleneck &amp; Founder Effect:</strong> Random chance fluctuations in allele frequency from generation to generation — strongest in <strong>small populations</strong>. A <strong>genetic bottleneck</strong> follows a drastic population crash (e.g., disease/catastrophe); the <strong>founder effect</strong> occurs when a tiny colonising group splits off to found a new isolated population (both drastically reduce genetic diversity).</p>
+                <p><strong class="text-mendel-900">Allopatric vs Sympatric Speciation:</strong> <strong>Allopatric</strong> begins with a physical/geographical barrier (river, mountain, ocean) preventing gene flow; separate populations experience different mutations and selection pressures until reproductively isolated. <strong>Sympatric</strong> occurs in the <em>same</em> geographical area via ecological, seasonal (temporal), behavioural (courtship), mechanical, or chromosomal (polyploidy) isolating mechanisms.</p>
+                <p><strong class="text-mendel-900">Artificial Selection (Selective Breeding):</strong> Humans act as the selection pressure (e.g., high-yield dairy cattle, disease-resistant bread wheat, pedigree dogs). Repeated breeding of closely related high-performing individuals causes <strong>inbreeding depression</strong> (homozygous recessive disorders, reduced vigour, loss of rare alleles), mitigated by <strong>outcrossing</strong> and maintaining <strong>gene banks</strong> of wild relatives.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MR REEVE'S HONESTY CHECK MODAL (Triggered when awarding 5 or 6 marks — clean version) -->
+    <div id="honesty-modal" class="fixed inset-0 bg-mendel-950/85 z-[60] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-7 sm:p-8 rounded-2xl max-w-md w-full shadow-2xl relative border-t-8 border-amethyst-500 animate-slide-in text-center">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amethyst-50 text-amethyst-700 border border-amethyst-200 mb-3">
+                <i class="ph-fill ph-scales text-4xl"></i>
+            </div>
+            <h2 class="font-display text-2xl font-extrabold text-mendel-900 mb-3">Honesty Check!</h2>
+            <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed bg-vellum-50 p-4 rounded-xl border border-vellum-200 mb-6">
+                "Are you being honest there? Re-read your answer with the mark scheme next to it. Check your terminology and order is correct. Don’t be over generous!"
+                <span class="block text-amethyst-700 font-bold mt-2 text-xs uppercase tracking-wider">— Mr Reeve</span>
+            </p>
+            <div class="flex flex-col gap-2.5">
+                <button onclick="confirmHonestyScore()" class="w-full py-3 bg-amethyst-600 hover:bg-amethyst-700 text-white rounded-xl transition-colors font-bold shadow-md text-sm sm:text-base">
+                    Yes, I checked — Award <span id="honesty-marks-label">5</span> Marks
+                </button>
+                <button onclick="closeModals()" class="w-full py-2.5 bg-vellum-100 hover:bg-vellum-200 text-mendel-900 rounded-xl transition-colors font-bold text-sm">
+                    Let me re-read &amp; check again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HIGH SCORE CELEBRATION MODAL (Triggered when final total > 75) -->
+    <div id="high-score-modal" class="fixed inset-0 bg-mendel-950/90 z-[70] hidden items-center justify-center p-4 backdrop-blur-md">
+        <div class="bg-white p-7 sm:p-8 rounded-3xl max-w-md w-full shadow-[0_0_55px_rgba(124,58,237,0.35)] relative border-4 border-amethyst-500 animate-slide-in text-center">
+            <div class="animate-trait-glow inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amethyst-50 text-amethyst-600 border-2 border-amethyst-300 mb-3">
+                <i class="ph-fill ph-trophy text-4xl"></i>
+            </div>
+            <div class="inline-block bg-saffron-50 text-saffron-800 border border-saffron-200 font-mono font-extrabold text-xs uppercase tracking-widest px-3.5 py-1 rounded-full mb-3">
+                Final Score: <span id="high-score-val">0</span> / 100
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-mendel-900 mb-3">Outstanding Effort!</h2>
+            <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed bg-vellum-50 p-4 rounded-2xl border border-vellum-200 mb-6">
+                "Wow, that’s a great score! Mr Reeve is proud of you. If you think this app helped you, why not drop him an email to say what you liked or how it could be improved… you know you want to!"
+            </p>
+            <button onclick="closeHighScoreModal()" class="w-full py-3.5 bg-gradient-to-r from-amethyst-600 to-saffron-600 hover:from-amethyst-700 hover:to-saffron-700 text-white rounded-xl transition-all font-bold shadow-md text-sm sm:text-base flex items-center justify-center gap-2">
+                <i class="ph-bold ph-arrow-left"></i> Back to My Score Card
+            </button>
+        </div>
+    </div>
+
+    <!-- APP LOGIC -->
+    <script>
+        // =========================================================================
+        // OCR A-LEVEL BIOLOGY CHAPTER 20 (MODULE 6.1.2) DATA BANK
+        // =========================================================================
+        const DATA = {
+            // 18 Exact OCR A Key Terms & Definitions (3 rounds of 6)
+            match: [
+                { q: "Locus", a: "The specific fixed position occupied by a particular gene on a chromosome." },
+                { q: "Allele", a: "One of two or more alternative versions of the same gene arising by mutation at a locus." },
+                { q: "Genotype", a: "The specific genetic constitution (combination of alleles) inherited by an organism." },
+                { q: "Phenotype", a: "The observable physical or biochemical characteristics resulting from genotype and environment." },
+                { q: "Codominance", a: "Inheritance pattern where both alleles at a locus are equally expressed in a heterozygote's phenotype." },
+                { q: "Multiple alleles", a: "Presence of more than two allelic forms of a gene within a population's gene pool (e.g., ABO blood group)." },
+                { q: "Sex linkage", a: "Inheritance of a gene located on the non-homologous region of a sex chromosome (usually the X chromosome)." },
+                { q: "Autosomal linkage", a: "When two or more gene loci lie on the same non-sex chromosome and tend to be inherited together." },
+                { q: "Epistasis", a: "Interaction between genes at different loci where alleles of one gene mask or modify expression of another." },
+                { q: "Chi-squared (χ²) test", a: "Statistical test evaluating whether differences between observed and expected categorical ratios are due to chance." },
+                { q: "Stabilising selection", a: "Natural selection favouring intermediate phenotypes around the mean, narrowing phenotypic variation." },
+                { q: "Directional selection", a: "Natural selection favouring one extreme phenotype in a changing environment, shifting the population mean." },
+                { q: "Disruptive selection", a: "Natural selection favouring both extreme phenotypes over the intermediate, potentially causing speciation." },
+                { q: "Genetic drift", a: "Random, non-directional fluctuations in allele frequency across generations, strongest in small populations." },
+                { q: "Genetic bottleneck", a: "A drastic temporary reduction in population size that sharply reduces allele variety in the recovering gene pool." },
+                { q: "Founder effect", a: "Reduced genetic diversity occurring when a small subgroup splits off to colonise a new isolated habitat." },
+                { q: "Allopatric speciation", a: "Formation of a new species following geographical isolation by a physical barrier that halts gene flow." },
+                { q: "Sympatric speciation", a: "Formation of a new species within the same geographical area via behavioural, seasonal, or chromosomal isolation." }
+            ],
+
+            // 30 High-Challenge OCR A MCQs — ALL 4 OPTIONS STRICTLY BALANCED IN LENGTH
+            quiz: [
+                {
+                    q: "Which three processes during sexual reproduction generate genetic variation WITHOUT altering existing DNA sequences?",
+                    options: [
+                        "Crossing over, independent assortment, and random fertilisation",
+                        "Point substitutions, chromosomal inversions, and base deletions",
+                        "Mitotic anaphase, semi-conservative copying, and cytokinesis",
+                        "Binary fission, vegetative propagation, and somatic cloning"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Which statement accurately distinguishes continuous variation from discontinuous variation?",
+                    options: [
+                        "Continuous is polygenic and environmental; discontinuous is monogenic and discrete",
+                        "Continuous is monogenic with distinct groups; discontinuous is polygenic and smooth",
+                        "Continuous is caused only by X-linked genes; discontinuous is caused only by diet",
+                        "Continuous produces a 3:1 Mendelian ratio; discontinuous produces a bell curve"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "In snapdragon flowers, red (Cᴿ) and white (Cᵂ) alleles are codominant, giving pink heterozygotes (CᴿCᵂ). Crossing two pink plants yields what phenotypic ratio?",
+                    options: [
+                        "1 red : 2 pink : 1 white",
+                        "3 red : 1 white : 0 pink",
+                        "9 red : 3 pink : 4 white",
+                        "1 red : 1 pink : 2 white"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "A mother has blood group A (genotype IᴬIᴼ) and a father has blood group B (genotype IᴮIᴼ). What blood groups could their children inherit?",
+                    options: [
+                        "Blood groups A, B, AB, or O (25% probability each)",
+                        "Blood groups A or B only (50% probability each)",
+                        "Blood group AB only (100% probability for every child)",
+                        "Blood groups AB or O only (50% probability each)"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why are X-linked recessive disorders (such as haemophilia and red-green colour blindness) far more common in males than females?",
+                    options: [
+                        "Males have one X chromosome so a single recessive allele is expressed",
+                        "Males inherit X-linked recessive alleles directly from their biological father",
+                        "Females carry two Y chromosomes that mask every recessive blood gene",
+                        "Recessive alleles on the X chromosome are lethal inside female zygotes"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "A carrier female for haemophilia (XᴴXʰ) has children with an unaffected male (XᴴY). What is the probability that a SON will have haemophilia?",
+                    options: [
+                        "50% (0.50)",
+                        "25% (0.25)",
+                        "100% (1.00)",
+                        "0% (0.00)"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "On a human pedigree chart, an affected father and unaffected mother have an unaffected son and an affected daughter, while two unaffected parents have an affected daughter. What does this rule out?",
+                    options: [
+                        "X-linked recessive inheritance (affected daughter needs affected father)",
+                        "Autosomal recessive inheritance (two carrier parents can have affected child)",
+                        "Random fertilisation of haploid maternal and paternal gametes at conception",
+                        "Inheritance of nuclear DNA across consecutive diploid human generations"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "In an unlinked dihybrid cross between two double heterozygotes (AaBb × AaBb), what phenotypic ratio is expected?",
+                    options: [
+                        "9 : 3 : 3 : 1",
+                        "1 : 1 : 1 : 1",
+                        "9 : 3 : 4",
+                        "12 : 3 : 1"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "An unlinked double heterozygote (AaBb) is test-crossed with a homozygous recessive individual (aabb). What phenotypic ratio is expected?",
+                    options: [
+                        "1 : 1 : 1 : 1",
+                        "9 : 3 : 3 : 1",
+                        "3 : 1 : 0 : 0",
+                        "1 : 2 : 1 : 0"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "A dihybrid test cross (GgNn × ggnn) produces 412 grey-normal, 398 black-vestigial, 46 grey-vestigial, and 44 black-normal flies. Why do these numbers deviate sharply from 1:1:1:1?",
+                    options: [
+                        "Autosomal linkage with rare crossing over producing the two small classes",
+                        "Recessive epistasis masking vestigial wings whenever grey body is absent",
+                        "X-linked codominance causing all female flies to die before hatching",
+                        "Independent assortment doubling the frequency of parental chromosomes"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "In autosomal linkage, what does a LOWER percentage of recombinant offspring between two gene loci indicate?",
+                    options: [
+                        "The two gene loci lie very close together on the same chromosome",
+                        "The two gene loci lie on completely different non-homologous pairs",
+                        "The two gene loci lie at opposite ends of a long autosome arm",
+                        "Crossing over occurred multiple times between every sister chromatid"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "In Labrador coat colour, homozygous recessive ee blocks pigment deposition regardless of the B/b locus, yielding a 9 black : 3 brown : 4 yellow F₂ ratio. What interaction is this?",
+                    options: [
+                        "Recessive epistasis",
+                        "Dominant epistasis",
+                        "Autosomal linkage",
+                        "Codominant alleles"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Two white-flowered sweet pea strains (AAbb × aaBB) produce all purple F₁ (AaBb), and F₁ × F₁ gives 9 purple : 7 white. Why does this 9:7 ratio occur?",
+                    options: [
+                        "Complementary epistasis: both enzymes (A_ and B_) are needed for pigment",
+                        "Dominant epistasis: allele A completely blocks expression of allele B",
+                        "Autosomal linkage: genes A and B are inherited together without chiasmata",
+                        "Codominance: heterozygotes blend white and purple into pale violet"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "When performing a chi-squared (χ²) test on a dihybrid cross with 4 expected phenotypic categories (9:3:3:1), how many degrees of freedom are used?",
+                    options: [
+                        "3 degrees of freedom (n − 1)",
+                        "4 degrees of freedom (n)",
+                        "2 degrees of freedom (n − 2)",
+                        "15 degrees of freedom (16 − 1)"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "A genetic cross gives χ² = 11.4 with 3 degrees of freedom. The critical value at p = 0.05 is 7.82. What is the valid statistical conclusion?",
+                    options: [
+                        "Reject H₀; difference from expected ratio is statistically significant",
+                        "Accept H₀; difference from expected ratio is purely due to chance",
+                        "Reject H₀; there is a strong negative correlation between two traits",
+                        "Accept H₀; the probability that chance caused the deviation exceeds 5%"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why might a real genetic cross yield a slight deviation from a 9:3:3:1 ratio even when χ² is BELOW the p = 0.05 critical value?",
+                    options: [
+                        "Small sample size and random chance during gamete fusion",
+                        "Complete autosomal linkage eliminating independent assortment",
+                        "Dominant epistasis altering every double heterozygote ratio",
+                        "Human error in calculating degrees of freedom from total count"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Human newborn birth weight is strongly selected against at both very low and very high weights, keeping the population mean steady. Which mode of selection is this?",
+                    options: [
+                        "Stabilising selection",
+                        "Directional selection",
+                        "Disruptive selection",
+                        "Artificial selection"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Over decades of antibiotic use, mean bacterial resistance shifts steadily upward toward one extreme. Which mode of selection is operating?",
+                    options: [
+                        "Directional selection",
+                        "Stabilising selection",
+                        "Disruptive selection",
+                        "Balancing selection"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "In a bird population where seeds are either very tiny or very hard, birds with intermediate beaks starve while small-beaked and large-beaked birds thrive. What selection is this?",
+                    options: [
+                        "Disruptive selection",
+                        "Stabilising selection",
+                        "Directional selection",
+                        "Selective breeding"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "In which population will GENETIC DRIFT have the greatest and fastest impact on allele frequencies?",
+                    options: [
+                        "A small isolated island population of 40 individuals",
+                        "A huge continental population of 5 million individuals",
+                        "A randomly mating coastal population with high migration",
+                        "A large stable woodland experiencing stabilising selection"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Modern northern elephant seals all share very low genetic diversity after 19th-century hunting reduced their numbers to around 20 individuals. What phenomenon explains this?",
+                    options: [
+                        "A genetic bottleneck",
+                        "Sympatric speciation",
+                        "Directional selection",
+                        "Complementary epistasis"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "A small flock of 12 mainland birds is blown by a storm to an uninhabited remote island and starts a new colony with unusually high frequency of a rare allele. What is this called?",
+                    options: [
+                        "The founder effect",
+                        "Stabilising selection",
+                        "Inbreeding outcross",
+                        "Hybrid polyploidy"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Which condition is NOT one of the five assumptions required for a population to remain in Hardy-Weinberg equilibrium?",
+                    options: [
+                        "Strong directional selection favouring dominant alleles",
+                        "Very large population size with negligible genetic drift",
+                        "Completely random mating across all genotypes present",
+                        "No migration (gene flow) and no new genetic mutations"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "In a population in Hardy-Weinberg equilibrium, 16% of individuals show an autosomal recessive trait (aa). What is the frequency of the recessive allele (q)?",
+                    options: [
+                        "0.40 (40%)",
+                        "0.16 (16%)",
+                        "0.60 (60%)",
+                        "0.32 (32%)"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Using the previous population where q = 0.40 (and p = 0.60), what percentage of individuals are HETEROZYGOUS CARRIERS (2pq)?",
+                    options: [
+                        "48% (0.48)",
+                        "36% (0.36)",
+                        "24% (0.24)",
+                        "16% (0.16)"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why does ALLOPATRIC speciation require a physical or geographical barrier between two populations?",
+                    options: [
+                        "Prevents interbreeding and gene flow so separate mutations and selection diverge",
+                        "Directly forces identical DNA mutations to appear inside every isolated gamete",
+                        "Eliminates all environmental selection pressures on both sides of the barrier",
+                        "Allows hybrid offspring to double their chromosome number by rapid mitosis"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Two fruit fly populations live in the SAME orchard, but one feeds and mates exclusively on hawthorn fruit in autumn while the other uses apples in late summer. What is this?",
+                    options: [
+                        "Sympatric speciation via temporal and ecological isolation",
+                        "Allopatric speciation via oceanic geographical isolation",
+                        "Genetic bottleneck caused by severe pesticide spraying",
+                        "Artificial selection controlled by commercial orchardists"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "How can biologists confirm that two diverged populations have become TWO DISTINCT BIOLOGICAL SPECIES?",
+                    options: [
+                        "They can no longer interbreed to produce fertile offspring",
+                        "They live on separate islands separated by a wide ocean",
+                        "They show slightly different mean body masses in winter",
+                        "They carry different allele frequencies at one gene locus"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "What is the main genetic disadvantage of intensive ARTIFICIAL SELECTION (selective breeding) in pedigree dogs or elite dairy cattle?",
+                    options: [
+                        "Inbreeding reduces gene pool, increasing homozygous recessive genetic disorders",
+                        "Excessive genetic diversity causes unpredictable milk yields across herds",
+                        "Crossing over halts permanently in meiosis, making all offspring haploid",
+                        "Wild alleles flood the gene pool, erasing all desirable agricultural traits"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "Why is it vital to maintain gene banks of wild crop relatives and rare traditional livestock breeds alongside modern selective breeding?",
+                    options: [
+                        "Preserves lost alleles for future disease resistance and climate adaptation",
+                        "Ensures modern wheat varieties remain 100% homozygous at every gene locus",
+                        "Prevents natural selection from ever acting on wild plant populations",
+                        "Allows farmers to avoid using any Hardy-Weinberg equilibrium equations"
+                    ],
+                    ans: 0
+                }
+            ],
+
+            // 6 Classic OCR A 6-Mark Extended Response Questions
+            long: [
+                {
+                    q: "Explain how autosomal linkage and epistasis cause observed F₂ phenotypic ratios to deviate from the expected Mendelian 9 : 3 : 3 : 1 dihybrid ratio, using specific examples. (6 marks)",
+                    low: "Normally a dihybrid cross gives 9:3:3:1. In autosomal linkage the genes are on the same chromosome so they stick together unless crossing over happens. In epistasis one gene turns off another gene, giving ratios like 9:3:4.",
+                    med: "A 9:3:3:1 ratio assumes two unlinked genes assorting independently without interaction. In autosomal linkage, two gene loci are on the same non-sex chromosome so alleles are inherited together in the same gametes, producing mostly parental phenotypes (approx. 3:1) plus a few recombinant phenotypes formed by crossing over in prophase I. In epistasis, one gene masks the expression of another (e.g., recessive epistasis where aa masks B/b gives 9:3:4; dominant epistasis gives 12:3:1; complementary epistasis gives 9:7).",
+                    high: "1. Standard 9:3:3:1 assumption: requires two gene loci on DIFFERENT chromosomes undergoing independent assortment in metaphase I, with no gene-gene interaction.\n2. Autosomal linkage mechanism: when two loci lie on the SAME autosome, their alleles do not assort independently and travel together into gametes (predominantly parental gamete combinations).\n3. Autosomal linkage outcome: F₂ yields mostly parental phenotypes (approaching 3:1), with small numbers of recombinant offspring arising only when crossing over occurs at chiasmata between the two loci in prophase I (fewer recombinants = closer loci).\n4. Epistasis definition: interaction between genes at different loci where alleles at the epistatic locus mask or modify expression of the hypostatic locus (often via sequential enzymes in a biochemical pathway).\n5. Recessive & Dominant epistasis: in recessive epistasis (e.g., mouse/Labrador coat colour), two recessive alleles (aa) mask the second gene → 9:3:4 ratio; in dominant epistasis (e.g., squash colour), a single dominant allele (A_) masks the second gene → 12:3:1 (or 13:3).\n6. Complementary epistasis: when two genes encode consecutive enzymes needed for a final pigment (e.g., sweet pea colour), at least one dominant allele at BOTH loci (A_B_) is required → 9:7 ratio."
+                },
+                {
+                    q: "Explain why X-linked recessive disorders (such as haemophilia) occur far more frequently in males than in females, and describe how to use a chi-squared (χ²) test to evaluate a genetic cross. (6 marks)",
+                    low: "Haemophilia is on the X chromosome. Men only have one X so if they get the recessive allele they have the disease, while women have two X chromosomes so they are usually just carriers. A chi-squared test compares observed and expected numbers to see if the difference is due to chance.",
+                    med: "X-linked genes sit on the non-homologous region of the X chromosome (absent on the shorter Y chromosome). Males (XY) are hemizygous and express a recessive allele from just one copy (inherited from their mother), whereas females (XX) need two recessive copies and are usually unaffected carriers (XᴴXʰ). For χ²: state H₀ (no significant difference between O and E), calculate expected counts from Mendelian ratio, compute χ² = Σ(O−E)²/E, find df = n − 1, and compare against the p = 0.05 critical value.",
+                    high: "1. Sex-chromosome structure: X-linked genes (e.g., Factor VIII for haemophilia) lie on the non-homologous region of the larger X chromosome; the smaller Y chromosome lacks a corresponding locus.\n2. Male hemizygosity: males (XY) possess only ONE copy of the gene, so inheriting a single recessive allele (XʰY) from a carrier/affected mother causes the disorder (fathers pass Y to sons, never X).\n3. Female protection: females (XX) must inherit TWO recessive alleles (XʰXʰ — one from an affected father and one from a carrier/affected mother) to be affected; heterozygotes (XᴴXʰ) are unaffected carriers.\n4. Chi-squared setup: state a null hypothesis (H₀: no statistically significant difference between observed and expected phenotypic frequencies) and calculate expected counts (E) from the theoretical genetic ratio.\n5. Chi-squared calculation: compute χ² = Σ[(O − E)² ÷ E] across all categories and determine degrees of freedom (df = number of phenotypic categories − 1).\n6. Decision rule (p = 0.05): if χ² < critical value, accept H₀ (deviation is due to chance alone); if χ² ≥ critical value, reject H₀ (deviation is statistically significant — <5% probability due to chance — indicating linkage, epistasis, or selection)."
+                },
+                {
+                    q: "State the Hardy-Weinberg principle and its five underlying assumptions, and explain how the equations are used to estimate heterozygote carrier frequency in a human population. (6 marks)",
+                    low: "Hardy-Weinberg says allele frequencies stay constant over time if there is no evolution, random mating, large population, no mutations, and no migration. You use p + q = 1 and p² + 2pq + q² = 1 to find 2pq for carriers.",
+                    med: "The Hardy-Weinberg principle states that allele and genotype frequencies remain constant across generations in a population not undergoing evolution, given five assumptions: large population, random mating, no mutations, no migration (isolated), and no natural selection. Using p + q = 1 and p² + 2pq + q² = 1, you take the frequency of recessive affected individuals (q²), square root it to find q, calculate p = 1 − q, and compute carrier frequency as 2pq.",
+                    high: "1. Principle statement: in a stable, non-evolving sexually reproducing population, allele frequencies (p, q) and genotype frequencies (p², 2pq, q²) remain constant from one generation to the next.\n2. Equations defined: p + q = 1 (p = frequency of dominant allele, q = frequency of recessive allele); p² + 2pq + q² = 1 (p² = homozygous dominant, 2pq = heterozygous carriers, q² = homozygous recessive).\n3. Assumptions 1–3: (1) very large population size (no genetic drift), (2) completely random mating (no sexual/assortative selection), (3) no new mutations altering allele frequencies.\n4. Assumptions 4–5: (4) geographically isolated population with no immigration/emigration (no gene flow), and (5) no natural selection (all genotypes have equal survival and reproductive success).\n5. Carrier estimation step 1: count the proportion of individuals displaying the recessive phenotype — because recessive phenotypes are uniquely identifiable, this proportion equals q²; take √(q²) to obtain q.\n6. Carrier estimation step 2: subtract q from 1 to find p (p = 1 − q), then calculate 2pq to determine the frequency of unaffected heterozygous carriers (who cannot be distinguished phenotypically from p²)."
+                },
+                {
+                    q: "Compare stabilising, directional, and disruptive natural selection with named biological examples, and explain how genetic drift, bottlenecks, and the founder effect alter allele frequencies. (6 marks)",
+                    low: "Stabilising selection favours the average like baby weight. Directional selection shifts to one extreme like antibiotic resistance. Disruptive selection favours both extremes. Genetic drift is random change in small populations, and bottlenecks happen when most of a population dies.",
+                    med: "Stabilising selection favours intermediate traits in an unchanging environment (e.g., human birth weight), keeping the mean constant and reducing standard deviation. Directional selection favours one extreme in a changing environment (e.g., antibiotic resistance), shifting the mean. Disruptive selection favours both extremes over intermediates (e.g., Darwin's finches), creating a bimodal curve. Genetic drift causes random allele frequency shifts in small populations; bottlenecks (population crashes) and the founder effect (small migrating colonisers) sharply reduce genetic diversity.",
+                    high: "1. Stabilising selection: occurs in stable environments; selects against both extremes and favours intermediate phenotypes (e.g., human birth weight ~3.2 kg), maintaining the mean while narrowing spread/standard deviation.\n2. Directional selection: occurs when environmental selection pressures change; favours one extreme phenotype (e.g., antibiotic resistance in bacteria or peppered moths), shifting the population mean toward that extreme.\n3. Disruptive selection: favours BOTH extreme phenotypes over the intermediate (e.g., birds feeding on either tiny or hard seeds, or salmon sizes), producing a bimodal distribution that can initiate sympatric speciation.\n4. Genetic drift: random, chance-driven changes in allele frequency from one generation to the next (independent of adaptive advantage); has a huge impact in small populations where alleles can easily become lost or fixed.\n5. Genetic bottleneck: a catastrophic event (disease, hunting, volcanic eruption — e.g., northern elephant seals) drastically shrinks population size; surviving alleles represent a tiny random sample, leaving low genetic diversity even after population recovery.\n6. Founder effect: a small subgroup breaks away to colonise a new isolated habitat (e.g., island birds or isolated human communities), carrying only a small, unrepresentative subset of the parent gene pool."
+                },
+                {
+                    q: "Compare and contrast allopatric and sympatric speciation, explaining the role of reproductive isolating mechanisms in forming new species. (6 marks)",
+                    low: "Allopatric speciation happens when a physical barrier like a river splits a population so they evolve separately and can't breed anymore. Sympatric speciation happens in the same place when animals breed at different times or have different mating dances.",
+                    med: "Both allopatric and sympatric speciation require reproductive isolation that prevents gene flow so separate populations accumulate different mutations and undergo different selection pressures until they can no longer interbreed to produce fertile offspring. Allopatric speciation is initiated by a geographical barrier (mountain, river, ocean), whereas sympatric speciation occurs within the same habitat via behavioural, seasonal (temporal), ecological, mechanical, or chromosomal (polyploidy) isolation.",
+                    high: "1. Shared foundation: both begin when gene flow between subgroups of an ancestral species is prevented (reproductive isolation), allowing independent random mutations, genetic drift, and selection pressures to cause diverging allele frequencies.\n2. Allopatric speciation — Physical barrier: initiated by geographical isolation (e.g., mountain uplift, river, sea-level rise, or island colonisation) physically separating populations into distinct habitats.\n3. Allopatric divergence: isolated populations experience different abiotic/biotic selection pressures (and drift); over many generations, structural, behavioural, or chromosomal changes prevent interbreeding even if rejoined.\n4. Sympatric speciation — Same habitat: occurs WITHOUT geographical separation when subgroups within the same area become reproductively isolated (often driven by disruptive selection).\n5. Sympatric isolating mechanisms: pre-zygotic barriers include temporal/seasonal isolation (breeding at different times), behavioural isolation (altered courtship songs/dances), ecological/habitat isolation (different host plants), mechanical incompatibility, or sudden polyploidy in plants; post-zygotic barriers include hybrid inviability or sterility.\n6. Species confirmation: speciation is complete once individuals from the two populations can no longer interbreed to produce fertile offspring (biological species concept)."
+                },
+                {
+                    q: "Describe how artificial selection (selective breeding) is carried out in agriculture, and evaluate its genetic, welfare, and biodiversity consequences compared with natural selection. (6 marks)",
+                    low: "Farmers pick the best cows with the most milk and breed them together, then pick the best babies and repeat for lots of generations. It gives more food, but inbreeding causes genetic diseases and reduces variation so we need gene banks.",
+                    med: "In artificial selection (e.g., dairy cattle or bread wheat), humans select parents displaying desired phenotypes, cross-breed them, select the highest-performing offspring, and repeat over many generations to increase desired allele frequencies. Unlike natural selection (driven by environmental survival), artificial selection selects for human utility. Disadvantages include a narrowed gene pool, inbreeding depression (higher risk of homozygous recessive disorders), animal welfare issues (e.g., heavy udders/lameness), and vulnerability to novel diseases, making outcrossing and gene banks essential.",
+                    high: "1. Selective breeding process: humans identify individuals exhibiting desirable traits (e.g., high milk yield in cows, high gluten/short stems in bread wheat), breed them together (often via AI/IVF), select the best offspring, and repeat across many generations.\n2. Comparison with natural selection: both increase advantageous allele frequencies over generations, but in artificial selection HUMANS act as the selection pressure for economic/aesthetic traits (which may even reduce wild survival fitness).\n3. Genetic consequence — Reduced gene pool: selecting only a tiny fraction of elite parents eliminates rare alleles and reduces genetic biodiversity (proportion of polymorphic loci).\n4. Inbreeding depression: mating closely related pedigree animals increases homozygosity, exposing harmful recessive alleles (genetic disorders, reduced fertility, lowered immune vigour).\n5. Welfare & Ecological risks: extreme phenotypes cause suffering (e.g., breathing issues in flat-faced dogs, mastitis/lameness in high-yield dairy cows), and genetically uniform crop monocultures face catastrophic failure from new pathogens or climate change.\n6. Mitigation strategies: regular outcrossing with unrelated breeds/wild relatives to restore hybrid vigour (heterozygosity), maintaining international studbooks, and preserving wild alleles in seed banks and rare-breed gene banks."
+                }
+            ],
+
+            // Fallback Process Sorter Data (2 stages x 5 steps = 10 marks)
+            sorterStages: [
+                {
+                    steps: [
+                        { id: 1, text: "A physical geographical barrier (e.g., river, mountain range, or sea) splits an ancestral population into two." },
+                        { id: 2, text: "Gene flow (interbreeding) between the two separated subpopulations ceases completely." },
+                        { id: 3, text: "Different random mutations arise independently in each population, creating distinct new alleles." },
+                        { id: 4, text: "Different environmental selection pressures (and genetic drift) cause allele frequencies to diverge over time." },
+                        { id: 5, text: "Populations become reproductively isolated and can no longer interbreed to produce fertile offspring." }
+                    ]
+                },
+                {
+                    steps: [
+                        { id: 1, text: "State the null hypothesis (H₀): there is no statistically significant difference between observed and expected ratios." },
+                        { id: 2, text: "Calculate expected offspring numbers (E) for each phenotypic category using the theoretical Mendelian ratio." },
+                        { id: 3, text: "Calculate χ² = Σ[(O − E)² ÷ E] across all phenotypic categories." },
+                        { id: 4, text: "Determine degrees of freedom (df = number of categories − 1) and look up the critical value at p = 0.05." },
+                        { id: 5, text: "Compare χ² to the critical value: accept H₀ if lower (chance); reject H₀ if equal/higher (significant difference)." }
+                    ]
+                }
+            ]
+        };
+
+        // =========================================================================
+        // APPLICATION STATE
+        // =========================================================================
+        let state = {
+            match: { q: null, a: null, solved: [], batch: 0, qs: [], as: [] },
+            quiz: { queue: [], retry: [], current: null, correct: 0, isRetryRound: false },
+            long: { scores: {}, current: 0, answers: {}, pendingHonesty: null },
+            lab: {
+                mode: 'diagram', // 'diagram' or 'sorter'
+                activeChipId: null,
+                activeChipEl: null,
+                svgScore: 0,
+                sorterStages: [
+                    { order: [], locked: [false, false, false, false, false], score: 0 },
+                    { order: [], locked: [false, false, false, false, false], score: 0 }
+                ],
+                selectedSwap: null
+            },
+            streak: 0
+        };
+
+        let actionState = {
+            pastPapers: false,
+            rewatchPAGs: false,
+            flashcards: false,
+            glossary: false,
+            copyWork: false,
+            seeTeacher: false,
+            none: false,
+            flashcardTopic: "",
+            glossaryWords: "",
+            copyWho: "",
+            copyDate: "",
+            teacherDate: "",
+            submitted: false
+        };
+
+        // =========================================================================
+        // INITIALISATION & NAVIGATION
+        // =========================================================================
+        function enterApp() {
+            const splash = document.getElementById('splash-screen');
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.classList.add('hidden');
+                document.getElementById('app-header').classList.remove('hidden');
+                document.getElementById('main-content').classList.remove('hidden');
+                document.getElementById('main-body').classList.remove('overflow-hidden');
+                initApp();
+            }, 650);
+        }
+
+        function initApp() {
+            // 1. Setup Mix & Match
+            const mData = [...DATA.match].sort(() => Math.random() - 0.5);
+            state.match.qs = mData.map((m, i) => ({ t: m.q, id: i })).sort(() => Math.random() - 0.5);
+            state.match.as = mData.map((m, i) => ({ t: m.a, id: i })).sort(() => Math.random() - 0.5);
+            loadMatchBatch();
+
+            // 2. Setup Quiz (shuffled options + shuffled questions)
+            state.quiz.queue = DATA.quiz.map(q => {
+                const ansText = q.options[q.ans];
+                const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+                return { ...q, options: shuffled, ans: shuffled.indexOf(ansText) };
+            }).sort(() => Math.random() - 0.5);
+            nextQuiz();
+
+            // 3. Setup 6-Mark Questions
+            renderLong();
+
+            // 4. Setup Fallback Sorter
+            [0, 1].forEach(stageIdx => {
+                let items = [...DATA.sorterStages[stageIdx].steps];
+                do {
+                    items.sort(() => Math.random() - 0.5);
+                } while (items.every((item, idx) => item.id === idx + 1));
+                state.lab.sorterStages[stageIdx].order = items;
+                renderSorterStage(stageIdx);
+            });
+        }
+
+        function switchTab(id) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            document.getElementById(`nav-${id}`).classList.add('active');
+            document.getElementById(`tab-${id}`).classList.add('active');
+
+            if (id === 'dash') updateDashboard();
+        }
+
+        function updateStreak(isCorrect) {
+            const icon = document.getElementById('streak-icon');
+            if (isCorrect) {
+                state.streak++;
+                icon.classList.remove('animate-trait-glow', 'animate-shake', 'text-crimson-600');
+                icon.classList.add('text-amethyst-600');
+                void icon.offsetWidth;
+                icon.classList.add('animate-trait-glow');
+            } else {
+                state.streak = 0;
+                icon.classList.remove('animate-trait-glow', 'animate-shake', 'text-amethyst-600');
+                icon.classList.add('text-crimson-600');
+                void icon.offsetWidth;
+                icon.classList.add('animate-shake');
+            }
+            document.getElementById('streak-counter').innerText = state.streak;
+        }
+
+        // =========================================================================
+        // TAB 1: MIX & MATCH LOGIC
+        // =========================================================================
+        function loadMatchBatch() {
+            const qCol = document.getElementById('match-col-q');
+            const aCol = document.getElementById('match-col-a');
+            qCol.innerHTML = '';
+            aCol.innerHTML = '';
+
+            document.getElementById('match-round').innerText = state.match.batch + 1;
+
+            const start = state.match.batch * 6;
+            const end = start + 6;
+
+            const currentQs = state.match.qs.filter(item => item.id >= start && item.id < end);
+            const currentAs = state.match.as.filter(item => item.id >= start && item.id < end);
+
+            currentQs.forEach(item => {
+                if (state.match.solved.includes(item.id)) return;
+                const btn = document.createElement('button');
+                btn.className = "match-q w-full text-left p-4 rounded-xl shadow-sm border-2 border-vellum-200 bg-white font-semibold hover:border-amethyst-500 transition-all text-mendel-900 text-sm sm:text-base";
+                btn.innerText = item.t;
+                btn.dataset.id = item.id;
+                btn.onclick = () => handleMatch('q', item.id, btn);
+                qCol.appendChild(btn);
+            });
+
+            currentAs.forEach(item => {
+                if (state.match.solved.includes(item.id)) return;
+                const btn = document.createElement('button');
+                btn.className = "match-a w-full text-left p-4 rounded-xl shadow-sm border-2 border-vellum-200 bg-white font-medium hover:border-saffron-600 transition-all text-slate-700 text-sm";
+                btn.innerText = item.t;
+                btn.dataset.id = item.id;
+                btn.onclick = () => handleMatch('a', item.id, btn);
+                aCol.appendChild(btn);
+            });
+        }
+
+        function handleMatch(type, id, btn) {
+            if (state.match.solved.includes(id)) return;
+
+            document.querySelectorAll(`.match-${type}`).forEach(b => {
+                if (!state.match.solved.includes(parseInt(b.dataset.id))) {
+                    b.classList.remove('border-amethyst-600', 'bg-amethyst-50', 'border-saffron-600', 'bg-saffron-50');
+                }
+            });
+
+            if (type === 'q') {
+                state.match.q = state.match.q === id ? null : id;
+                if (state.match.q !== null) btn.classList.add('border-amethyst-600', 'bg-amethyst-50');
+            } else {
+                state.match.a = state.match.a === id ? null : id;
+                if (state.match.a !== null) btn.classList.add('border-saffron-600', 'bg-saffron-50');
+            }
+
+            if (state.match.q !== null && state.match.a !== null) {
+                const qb = document.querySelector(`.match-q[data-id="${state.match.q}"]`);
+                const ab = document.querySelector(`.match-a[data-id="${state.match.a}"]`);
+
+                if (state.match.q === state.match.a) {
+                    state.match.solved.push(state.match.q);
+                    qb.classList.add('hidden');
+                    ab.classList.add('hidden');
+                    updateStreak(true);
+
+                    const batchSolved = state.match.solved.filter(sid => sid >= state.match.batch * 6 && sid < (state.match.batch + 1) * 6).length;
+
+                    if (state.match.solved.length === 18) {
+                        document.getElementById('match-grid').classList.add('hidden');
+                        document.getElementById('match-complete').classList.remove('hidden');
+                    } else if (batchSolved === 6) {
+                        setTimeout(() => {
+                            state.match.batch++;
+                            loadMatchBatch();
+                        }, 400);
+                    }
+                } else {
+                    qb.classList.add('animate-shake', 'border-crimson-500', 'bg-red-50');
+                    ab.classList.add('animate-shake', 'border-crimson-500', 'bg-red-50');
+                    updateStreak(false);
+                    setTimeout(() => {
+                        qb.classList.remove('animate-shake', 'border-crimson-500', 'bg-red-50', 'border-amethyst-600', 'bg-amethyst-50');
+                        ab.classList.remove('animate-shake', 'border-crimson-500', 'bg-red-50', 'border-saffron-600', 'bg-saffron-50');
+                    }, 480);
+                }
+
+                state.match.q = null;
+                state.match.a = null;
+                document.getElementById('match-score').innerText = state.match.solved.length;
+            }
+        }
+
+        // =========================================================================
+        // TAB 2: KNOWLEDGE QUIZ LOGIC (30 Marks + Mastery Loop)
+        // =========================================================================
+        function nextQuiz() {
+            if (state.quiz.queue.length === 0) {
+                if (state.quiz.retry.length > 0) {
+                    state.quiz.queue = state.quiz.retry.sort(() => Math.random() - 0.5);
+                    state.quiz.retry = [];
+                    state.quiz.isRetryRound = true;
+                } else {
+                    document.getElementById('quiz-progress').innerText = "30 / 30";
+                    document.getElementById('quiz-container').classList.add('hidden');
+                    document.getElementById('quiz-complete').classList.remove('hidden');
+                    return;
+                }
+            }
+
+            state.quiz.current = state.quiz.queue.shift();
+            document.getElementById('quiz-progress').innerText = `${state.quiz.correct} / 30`;
+            document.getElementById('quiz-retry-badge').classList.toggle('hidden', !state.quiz.isRetryRound);
+            document.getElementById('quiz-question').innerText = state.quiz.current.q;
+
+            const opts = document.getElementById('quiz-options');
+            opts.innerHTML = '';
+            state.quiz.current.options.forEach((o, i) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-mendel-700 bg-mendel-800 hover:border-amethyst-400 hover:bg-mendel-700 transition-colors font-medium text-sm sm:text-base";
+                btn.innerText = o;
+                btn.onclick = () => handleQuiz(i);
+                opts.appendChild(btn);
+            });
+        }
+
+        function handleQuiz(selIdx) {
+            const isCorrect = selIdx === state.quiz.current.ans;
+            const allBtns = document.getElementById('quiz-options').children;
+
+            for (let i = 0; i < allBtns.length; i++) {
+                allBtns[i].className = "w-full text-left p-4 rounded-xl border border-mendel-800 bg-mendel-950 opacity-50 pointer-events-none text-sm sm:text-base";
+                if (i === selIdx) {
+                    if (isCorrect) {
+                        allBtns[i].className = "w-full text-left p-4 rounded-xl border-2 border-sage-500 bg-sage-500/20 text-sage-100 font-bold pointer-events-none shadow-[0_0_15px_rgba(16,185,129,0.35)] text-sm sm:text-base";
+                    } else {
+                        allBtns[i].className = "w-full text-left p-4 rounded-xl border-2 border-crimson-500 bg-crimson-600/25 text-red-200 font-bold pointer-events-none animate-shake text-sm sm:text-base";
+                    }
+                }
+                if (i === state.quiz.current.ans && !isCorrect) {
+                    allBtns[i].className = "w-full text-left p-4 rounded-xl border-2 border-saffron-400 bg-saffron-500/20 text-saffron-100 font-semibold border-dashed pointer-events-none text-sm sm:text-base";
+                }
+            }
+
+            if (isCorrect) {
+                state.quiz.correct++;
+                updateStreak(true);
+            } else {
+                state.quiz.retry.push(state.quiz.current);
+                updateStreak(false);
+            }
+
+            setTimeout(nextQuiz, 1100);
+        }
+
+        // =========================================================================
+        // TAB 3: 6-MARK EXTENDED RESPONSE LOGIC (36 Marks + Clean Honesty Check)
+        // =========================================================================
+        function renderLong() {
+            const lCont = document.getElementById('long-list');
+            lCont.innerHTML = '';
+
+            const longTotal = Object.values(state.long.scores).reduce((a, b) => a + b, 0);
+            document.getElementById('long-score-live').innerText = longTotal;
+
+            if (state.long.current >= DATA.long.length) {
+                lCont.innerHTML = `
+                    <div class="text-center py-12 bg-sage-50 border border-sage-500 rounded-2xl text-sage-800">
+                        <i class="ph-fill ph-check-circle text-6xl mb-3 text-sage-600"></i>
+                        <h3 class="font-display text-2xl font-bold">All Six 6-Mark Questions Completed!</h3>
+                        <p class="mt-2 text-sage-700 font-medium">Total Extended Response Score: ${longTotal} / 36</p>
+                        <button onclick="state.long.current = 0; renderLong();" class="mt-5 px-5 py-2.5 bg-white border border-sage-200 text-sage-800 rounded-xl font-bold text-sm hover:bg-sage-100 transition-colors">Review Questions Again</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const i = state.long.current;
+            const item = DATA.long[i];
+            const isMarked = state.long.scores[i] !== undefined;
+            const currentAnswer = state.long.answers[i] || '';
+
+            const div = document.createElement('div');
+            div.className = "bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-vellum-200 animate-slide-in";
+            div.innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <span class="bg-amethyst-50 text-amethyst-800 border border-amethyst-200 font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-lg">Question ${i + 1} of 6</span>
+                    <div class="flex gap-2">
+                        ${i > 0 ? `<button onclick="state.long.current--; renderLong();" class="text-xs font-bold text-slate-500 hover:text-amethyst-700 px-2 py-1"><i class="ph-bold ph-arrow-left"></i> Prev</button>` : ''}
+                        ${i < 5 ? `<button onclick="state.long.current++; renderLong();" class="text-xs font-bold text-slate-500 hover:text-amethyst-700 px-2 py-1">Skip <i class="ph-bold ph-arrow-right"></i></button>` : ''}
+                    </div>
+                </div>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-mendel-900 mb-4 leading-snug">${item.q}</h3>
+
+                <textarea id="long-in-${i}" class="w-full h-36 p-4 border-2 border-vellum-200 rounded-xl mb-4 outline-none focus:border-amethyst-600 bg-vellum-50 text-slate-800 text-sm sm:text-base" placeholder="Write your exam-standard response using precise OCR A terminology..." oninput="state.long.answers[${i}] = this.value" ${isMarked ? 'disabled' : ''}>${currentAnswer}</textarea>
+
+                ${!isMarked ? `<button onclick="revealLong(${i})" id="btn-reveal-${i}" class="w-full bg-mendel-900 hover:bg-mendel-800 text-white font-bold py-3.5 rounded-xl transition-colors shadow-sm">Submit &amp; Reveal Leveled Model Answers</button>` : ''}
+
+                <div id="long-fb-${i}" class="${isMarked ? '' : 'hidden'} mt-6 space-y-4">
+                    <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                        <strong class="text-crimson-600 block mb-1 text-sm uppercase tracking-wider">Low Level (1–2 Marks) — GCSE-style phrasing</strong>
+                        <p class="text-sm text-slate-800">${item.low}</p>
+                    </div>
+                    <div class="bg-saffron-50 p-4 rounded-xl border border-saffron-200">
+                        <strong class="text-saffron-800 block mb-1 text-sm uppercase tracking-wider">Medium Level (3–4 Marks) — Good A-Level detail</strong>
+                        <p class="text-sm text-slate-800">${item.med}</p>
+                    </div>
+                    <div class="bg-sage-50 p-4 rounded-xl border border-sage-200">
+                        <strong class="text-sage-800 block mb-1 text-sm uppercase tracking-wider">High Level (5–6 Marks) — Full OCR A Mark-Scheme Precision</strong>
+                        <p class="text-sm text-slate-800 whitespace-pre-line leading-relaxed">${item.high}</p>
+                    </div>
+
+                    <div class="mt-4 border-t border-vellum-200 pt-4">
+                        <p class="font-bold text-mendel-900 mb-3 text-sm">Self-assess and award yourself marks (0–6):</p>
+                        <div class="flex gap-2 flex-wrap mb-5">
+                            ${[0, 1, 2, 3, 4, 5, 6].map(m => `
+                                <button onclick="setLongScore(${i}, ${m})" class="w-11 h-11 rounded-xl border-2 font-bold transition-all ${state.long.scores[i] === m ? 'bg-amethyst-600 text-white border-amethyst-700 shadow-md scale-110' : 'border-vellum-200 bg-white text-slate-700 hover:border-amethyst-500 hover:text-amethyst-700'}">${m}</button>
+                            `).join('')}
+                        </div>
+                        <button onclick="nextLong()" class="w-full bg-saffron-600 hover:bg-saffron-700 text-white font-bold py-3.5 rounded-xl transition-colors flex justify-center items-center gap-2 shadow-sm">
+                            ${i === 5 ? 'Finish Extended Response' : 'Next 6-Mark Question'} <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            lCont.appendChild(div);
+        }
+
+        function revealLong(i) {
+            document.getElementById(`long-in-${i}`).disabled = true;
+            document.getElementById(`btn-reveal-${i}`).classList.add('hidden');
+            document.getElementById(`long-fb-${i}`).classList.remove('hidden');
+        }
+
+        function setLongScore(qId, score) {
+            // Trigger clean Honesty Check modal whenever a student selects 5 or 6 marks
+            if (score >= 5) {
+                state.long.pendingHonesty = { qId, score };
+                document.getElementById('honesty-marks-label').innerText = score;
+                openModal('honesty-modal');
+                return;
+            }
+            applyLongScore(qId, score);
+        }
+
+        function confirmHonestyScore() {
+            if (!state.long.pendingHonesty) return;
+            const { qId, score } = state.long.pendingHonesty;
+            state.long.pendingHonesty = null;
+            closeModals();
+            applyLongScore(qId, score);
+        }
+
+        function applyLongScore(qId, score) {
+            state.long.scores[qId] = score;
+            if (score >= 4) updateStreak(true);
+            renderLong();
+        }
+
+        function nextLong() {
+            state.long.current++;
+            renderLong();
+        }
+
+        // =========================================================================
+        // TAB 4: GENETICS RATIOS & SELECTION LAB (10 Marks — Dual Mode)
+        // =========================================================================
+        function getLabScore() {
+            const sorterTotal = state.lab.sorterStages[0].score + state.lab.sorterStages[1].score;
+            return Math.max(state.lab.svgScore, sorterTotal);
+        }
+
+        function updateLabScoreUI() {
+            document.getElementById('lab-score').innerText = getLabScore();
+        }
+
+        function toggleLabMode() {
+            const diagramEl = document.getElementById('lab-mode-diagram');
+            const sorterEl = document.getElementById('lab-mode-sorter');
+            const btn = document.getElementById('lab-mode-toggle');
+            const sub = document.getElementById('lab-subtitle');
+
+            if (state.lab.mode === 'diagram') {
+                state.lab.mode = 'sorter';
+                diagramEl.classList.add('hidden');
+                sorterEl.classList.remove('hidden');
+                btn.innerHTML = `<i class="ph-bold ph-swap"></i> Switch to Diagram Lab`;
+                sub.innerText = "Arrange each 5-step speciation or chi-squared workflow in chronological order using tap-to-swap or ▲/▼ buttons. (2 stages × 5 marks)";
+            } else {
+                state.lab.mode = 'diagram';
+                sorterEl.classList.add('hidden');
+                diagramEl.classList.remove('hidden');
+                btn.innerHTML = `<i class="ph-bold ph-swap"></i> Switch to Process Sorter`;
+                sub.innerText = "Tap a label from the bank, then tap the matching drop zone on the diagram. (2 diagrams × 5 marks)";
+            }
+        }
+
+        // --- Mode A: SVG Tap-to-Place ---
+        function showSvgSlide(idx) {
+            clearSvgChip();
+            [0, 1].forEach(i => {
+                document.getElementById(`svg-slide-${i}`).classList.toggle('hidden', i !== idx);
+                const tabBtn = document.getElementById(`svg-tab-${i}`);
+                if (i === idx) {
+                    tabBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-amethyst-600 bg-amethyst-600 text-white shadow-sm transition-all";
+                } else {
+                    tabBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-vellum-200 bg-white text-slate-700 hover:border-amethyst-500 transition-all";
+                }
+            });
+        }
+
+        function clearSvgChip() {
+            document.querySelectorAll('.tap-chip.selected').forEach(el => el.classList.remove('selected'));
+            state.lab.activeChipId = null;
+            state.lab.activeChipEl = null;
+        }
+
+        function handleSvgChipClick(id, el) {
+            if (el.classList.contains('used')) return;
+            if (state.lab.activeChipEl === el) {
+                clearSvgChip();
+                return;
+            }
+            clearSvgChip();
+            el.classList.add('selected');
+            state.lab.activeChipId = id;
+            state.lab.activeChipEl = el;
+        }
+
+        function handleSvgZoneClick(expectedId, zoneEl) {
+            if (zoneEl.classList.contains('zone-locked')) return;
+            if (!state.lab.activeChipId) {
+                zoneEl.classList.add('animate-shake');
+                setTimeout(() => zoneEl.classList.remove('animate-shake'), 350);
+                return;
+            }
+
+            if (state.lab.activeChipId === expectedId) {
+                zoneEl.innerText = state.lab.activeChipEl.innerText;
+                zoneEl.classList.add('zone-locked');
+                state.lab.activeChipEl.classList.remove('selected');
+                state.lab.activeChipEl.classList.add('used');
+
+                state.lab.svgScore++;
+                updateLabScoreUI();
+                updateStreak(true);
+                clearSvgChip();
+            } else {
+                updateStreak(false);
+                zoneEl.classList.add('animate-shake', 'border-crimson-500', 'bg-red-50');
+                setTimeout(() => zoneEl.classList.remove('animate-shake', 'border-crimson-500', 'bg-red-50'), 420);
+            }
+        }
+
+        // --- Mode B: Fallback Process Sorter ---
+        function showSorterStage(idx) {
+            state.lab.selectedSwap = null;
+            [0, 1].forEach(i => {
+                document.getElementById(`sorter-stage-${i}`).classList.toggle('hidden', i !== idx);
+                const tabBtn = document.getElementById(`sort-tab-${i}`);
+                if (i === idx) {
+                    tabBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-amethyst-600 bg-amethyst-600 text-white shadow-sm transition-all";
+                } else {
+                    tabBtn.className = "flex-1 py-3 px-4 rounded-xl font-bold text-sm border-2 border-vellum-200 bg-white text-slate-700 hover:border-amethyst-500 transition-all";
+                }
+            });
+        }
+
+        function renderSorterStage(stageIdx) {
+            const container = document.getElementById(`sorter-list-${stageIdx}`);
+            const stage = state.lab.sorterStages[stageIdx];
+            container.innerHTML = '';
+
+            stage.order.forEach((step, posIdx) => {
+                const isLocked = stage.locked[posIdx];
+                const isSelected = state.lab.selectedSwap &&
+                                   state.lab.selectedSwap.stageIdx === stageIdx &&
+                                   state.lab.selectedSwap.posIdx === posIdx;
+
+                const card = document.createElement('div');
+                card.className = `sort-card flex items-center gap-3 p-3.5 rounded-xl border-2 ${isLocked ? 'locked-correct cursor-default' : 'bg-vellum-50 border-vellum-200 hover:border-amethyst-400 cursor-pointer'} ${isSelected ? 'selected-swap' : ''}`;
+
+                const badge = document.createElement('div');
+                badge.className = `w-8 h-8 shrink-0 rounded-lg font-display font-bold flex items-center justify-center text-sm ${isLocked ? 'bg-saffron-600 text-white' : 'bg-mendel-900 text-amethyst-400'}`;
+                badge.innerHTML = isLocked ? `<i class="ph-bold ph-check"></i>` : `${posIdx + 1}`;
+
+                const textEl = document.createElement('div');
+                textEl.className = "flex-1 text-sm font-medium text-slate-800";
+                textEl.innerText = step.text;
+                if (!isLocked) {
+                    textEl.onclick = () => handleSorterTap(stageIdx, posIdx);
+                }
+
+                const controls = document.createElement('div');
+                controls.className = "flex flex-col gap-1 shrink-0";
+                if (!isLocked) {
+                    const upBtn = document.createElement('button');
+                    upBtn.type = "button";
+                    upBtn.className = "p-1.5 rounded-lg bg-white border border-vellum-200 hover:bg-amethyst-50 text-slate-600 disabled:opacity-30";
+                    upBtn.innerHTML = `<i class="ph-bold ph-caret-up text-xs"></i>`;
+                    upBtn.disabled = posIdx === 0 || stage.locked[posIdx - 1];
+                    upBtn.onclick = (e) => { e.stopPropagation(); swapSorterSteps(stageIdx, posIdx, posIdx - 1); };
+
+                    const downBtn = document.createElement('button');
+                    downBtn.type = "button";
+                    downBtn.className = "p-1.5 rounded-lg bg-white border border-vellum-200 hover:bg-amethyst-50 text-slate-600 disabled:opacity-30";
+                    downBtn.innerHTML = `<i class="ph-bold ph-caret-down text-xs"></i>`;
+                    downBtn.disabled = posIdx === 4 || stage.locked[posIdx + 1];
+                    downBtn.onclick = (e) => { e.stopPropagation(); swapSorterSteps(stageIdx, posIdx, posIdx + 1); };
+
+                    controls.appendChild(upBtn);
+                    controls.appendChild(downBtn);
+                } else {
+                    controls.innerHTML = `<span class="text-xs font-bold text-saffron-800 bg-saffron-100 px-2 py-1 rounded">Step ${posIdx + 1}</span>`;
+                }
+
+                card.appendChild(badge);
+                card.appendChild(textEl);
+                card.appendChild(controls);
+                container.appendChild(card);
+            });
+
+            document.getElementById(`sorter-badge-${stageIdx}`).innerText = `${stage.score} / 5 Locked`;
+            updateLabScoreUI();
+        }
+
+        function handleSorterTap(stageIdx, posIdx) {
+            const stage = state.lab.sorterStages[stageIdx];
+            if (stage.locked[posIdx]) return;
+            if (!state.lab.selectedSwap || state.lab.selectedSwap.stageIdx !== stageIdx) {
+                state.lab.selectedSwap = { stageIdx, posIdx };
+                renderSorterStage(stageIdx);
+            } else if (state.lab.selectedSwap.posIdx === posIdx) {
+                state.lab.selectedSwap = null;
+                renderSorterStage(stageIdx);
+            } else {
+                const fromPos = state.lab.selectedSwap.posIdx;
+                state.lab.selectedSwap = null;
+                swapSorterSteps(stageIdx, fromPos, posIdx);
+            }
+        }
+
+        function swapSorterSteps(stageIdx, fromPos, toPos) {
+            const stage = state.lab.sorterStages[stageIdx];
+            if (stage.locked[fromPos] || stage.locked[toPos]) return;
+            const temp = stage.order[fromPos];
+            stage.order[fromPos] = stage.order[toPos];
+            stage.order[toPos] = temp;
+            renderSorterStage(stageIdx);
+        }
+
+        function checkSorterOrder(stageIdx) {
+            const stage = state.lab.sorterStages[stageIdx];
+            let newlyLocked = 0;
+            let wrong = 0;
+
+            stage.order.forEach((step, posIdx) => {
+                if (!stage.locked[posIdx]) {
+                    if (step.id === posIdx + 1) {
+                        stage.locked[posIdx] = true;
+                        newlyLocked++;
+                    } else {
+                        wrong++;
+                    }
+                }
+            });
+
+            stage.score = stage.locked.filter(Boolean).length;
+            const fb = document.getElementById(`sorter-fb-${stageIdx}`);
+            fb.classList.remove('hidden', 'bg-saffron-50', 'text-saffron-800', 'bg-amethyst-50', 'text-amethyst-800');
+
+            if (stage.score === 5) {
+                fb.classList.add('bg-saffron-50', 'text-saffron-800');
+                fb.innerText = "Perfect chronological order! All 5 steps locked (+5/5 marks).";
+                document.getElementById(`sorter-check-${stageIdx}`).classList.add('hidden');
+                updateStreak(true);
+            } else {
+                fb.classList.add('bg-amethyst-50', 'text-amethyst-800');
+                fb.innerText = `${stage.score} of 5 steps are in the correct position. Reorder the remaining ${wrong} step(s) and check again.`;
+                if (newlyLocked > 0) updateStreak(true);
+                else updateStreak(false);
+            }
+            renderSorterStage(stageIdx);
+        }
+
+        // =========================================================================
+        // TAB 5: ACTION PLAN GATE & RESOURCES (Bonus up to +6 marks)
+        // =========================================================================
+        function toggleAction(action) {
+            const cb = document.getElementById(`chk-${action}`);
+            if (action === 'none') {
+                if (cb.checked) {
+                    ['pastPapers', 'rewatchPAGs', 'flashcards', 'glossary', 'copyWork', 'seeTeacher'].forEach(a => {
+                        document.getElementById(`chk-${a}`).checked = false;
+                        actionState[a] = false;
+                    });
+                }
+            } else {
+                if (cb.checked) {
+                    document.getElementById('chk-none').checked = false;
+                    actionState.none = false;
+                }
+            }
+            actionState[action] = cb.checked;
+
+            document.getElementById('input-flashcards').classList.toggle('hidden', !actionState.flashcards);
+            document.getElementById('input-glossary').classList.toggle('hidden', !actionState.glossary);
+            document.getElementById('input-copyWork').classList.toggle('hidden', !actionState.copyWork);
+            document.getElementById('input-seeTeacher').classList.toggle('hidden', !actionState.seeTeacher);
+        }
+
+        function submitActionPlan() {
+            if (actionState.flashcards) actionState.flashcardTopic = document.getElementById('val-flashcards').value.trim();
+            if (actionState.glossary) actionState.glossaryWords = document.getElementById('val-glossary').value.trim();
+            if (actionState.copyWork) {
+                actionState.copyWho = document.getElementById('val-copyWho').value.trim();
+                actionState.copyDate = document.getElementById('val-copyDate').value.trim();
+            }
+            if (actionState.seeTeacher) actionState.teacherDate = document.getElementById('val-seeTeacher').value.trim();
+
+            actionState.submitted = true;
+            document.getElementById('action-plan-section').classList.add('hidden');
+            document.getElementById('resources-grid').classList.remove('hidden');
+            document.getElementById('resources-intro').innerText = "Exam Prep, Ratio Sheets & Maths guides unlocked! Use these resources to complete your action plan.";
+        }
+
+        function calculateBonusAndList() {
+            let rawBonus = 0;
+            let actionListHtml = "";
+
+            if (actionState.pastPapers) {
+                rawBonus += 3;
+                actionListHtml += "<div>• Complete OCR A Module 6.1.2 Patterns of Inheritance past papers</div>";
+            }
+            if (actionState.rewatchPAGs) {
+                rawBonus += 3;
+                actionListHtml += "<div>• Practice Hardy-Weinberg, Chi-squared &amp; epistasis crosses</div>";
+            }
+            if (actionState.flashcards) {
+                if (actionState.flashcardTopic) rawBonus += 3;
+                actionListHtml += `<div>• Flashcards (Weak topic: <span class="font-bold text-mendel-900">${escapeHtml(actionState.flashcardTopic || 'Not specified')}</span>)</div>`;
+            }
+            if (actionState.glossary) {
+                if (actionState.glossaryWords) rawBonus += 3;
+                actionListHtml += `<div>• Glossary (Words: <span class="font-bold text-mendel-900">${escapeHtml(actionState.glossaryWords || 'Not specified')}</span>)</div>`;
+            }
+            if (actionState.copyWork) {
+                if (actionState.copyWho || actionState.copyDate) rawBonus += 3;
+                actionListHtml += `<div>• Copy missed notes (From: <span class="font-bold text-mendel-900">${escapeHtml(actionState.copyWho || 'N/A')}</span> on <span class="font-bold text-mendel-900">${escapeHtml(actionState.copyDate || 'N/A')}</span>)</div>`;
+            }
+            if (actionState.seeTeacher) {
+                if (actionState.teacherDate) rawBonus += 3;
+                actionListHtml += `<div>• See teacher for help (Date: <span class="font-bold text-mendel-900">${escapeHtml(actionState.teacherDate || 'N/A')}</span>)</div>`;
+            }
+
+            if (actionState.none || actionListHtml === "") {
+                actionListHtml = "<div class='italic text-slate-400'>No reflection actions selected.</div>";
+            }
+
+            const cappedBonus = Math.min(rawBonus, 6);
+            return { bonus: cappedBonus, html: actionListHtml };
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        // =========================================================================
+        // TAB 6: DASHBOARD, MODALS & SCORECARD REPORT (Out of 100)
+        // =========================================================================
+        function updateDashboard() {
+            const longTotal = Object.values(state.long.scores).reduce((a, b) => a + b, 0);
+            const labTotal = getLabScore();
+            const { bonus } = calculateBonusAndList();
+
+            document.getElementById('dash-match').innerText = state.match.solved.length;
+            document.getElementById('dash-quiz').innerText = state.quiz.correct;
+            document.getElementById('dash-long').innerText = longTotal;
+            document.getElementById('dash-lab').innerText = labTotal;
+            document.getElementById('dash-bonus').innerText = bonus;
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (id === 'name-modal') {
+                document.getElementById('name-error').classList.add('hidden');
+                document.getElementById('student-name-input').focus();
+            }
+        }
+
+        function closeModals() {
+            ['name-modal', 'scorecard-modal', 'modal-crosses', 'modal-maths', 'modal-speciation', 'honesty-modal', 'high-score-modal'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            });
+            state.long.pendingHonesty = null;
+        }
+
+        function closeHighScoreModal() {
+            const el = document.getElementById('high-score-modal');
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function generateScorecard() {
+            const nameInput = document.getElementById('student-name-input');
+            const name = nameInput.value.trim();
+            if (!name) {
+                document.getElementById('name-error').classList.remove('hidden');
+                nameInput.focus();
+                return;
+            }
+
+            closeModals();
+
+            const matchScore = state.match.solved.length;
+            const quizScore = state.quiz.correct;
+            const labScore = getLabScore();
+            const longTotal = Object.values(state.long.scores).reduce((a, b) => a + b, 0);
+            const { bonus, html } = calculateBonusAndList();
+
+            const total = matchScore + quizScore + labScore + longTotal + bonus; // Max 100
+            const percent = Math.round((total / 100) * 100);
+
+            document.getElementById('sc-name').innerText = name;
+            document.getElementById('sc-match').innerText = matchScore;
+            document.getElementById('sc-quiz').innerText = quizScore;
+            document.getElementById('sc-lab').innerText = labScore;
+            document.getElementById('sc-long').innerText = longTotal;
+            document.getElementById('sc-bonus').innerText = bonus;
+            document.getElementById('sc-action-list').innerHTML = html;
+            document.getElementById('sc-total').innerText = total;
+            document.getElementById('sc-percent').innerText = percent;
+            document.getElementById('sc-timestamp').innerText = new Date().toLocaleString('en-GB');
+
+            openModal('scorecard-modal');
+
+            // Trigger celebratory pop-up on top of the scorecard if final score is over 75
+            if (total > 75) {
+                document.getElementById('high-score-val').innerText = total;
+                openModal('high-score-modal');
+            }
+
+            // UK English (en-GB) Web Speech API sign-off
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(
+                        `Well done ${name}. Thank you for locking in to your Patterns of Inheritance and Variation revision today.`
+                    );
+                    utterance.lang = 'en-GB';
+                    const voices = window.speechSynthesis.getVoices();
+                    const ukVoice = voices.find(v => v.lang === 'en-GB');
+                    if (ukVoice) utterance.voice = ukVoice;
+                    window.speechSynthesis.speak(utterance);
+                }
+            } catch (err) {
+                // Fail silently if speech synthesis is restricted
+            }
+        }
+    </script>
+</body>
+</html>
